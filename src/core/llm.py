@@ -1,9 +1,12 @@
 # File: src/core/llm.py
 from openai import OpenAI
 import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Load .env file if present
 
 # Initialize client (replace with your key or environment variable)
-client = OpenAI(api_key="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")  
+client = OpenAI(api_key= os.getenv("OPENAI_API_KEY"))  
 
 # Read system prompt from file
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))

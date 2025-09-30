@@ -21,7 +21,10 @@ import glob
 import time
 import tkinter.ttk as ttk
 import customtkinter as ctk
+import os
+from dotenv import load_dotenv
 
+load_dotenv()  # Load .env file if present
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
@@ -35,7 +38,7 @@ init_db()
 
 
 # ---------------- OpenAI Setup ----------------
-client = OpenAI(api_key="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")  # ✅ replace with your key or env variable
+client = OpenAI(api_key= os.getenv("OPENAI_API_KEY"))  # ✅ replace with your key or env variable
 
 # def chat_with_gpt(messages):
 #     # system prompt is the first message
