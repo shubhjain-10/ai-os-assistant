@@ -1,0 +1,10 @@
+{"role": "user", "content": "/run launch_app google", "timestamp": "2025-09-30T14:00:49.804673"}
+{"role": "assistant", "content": "\u2705 Launched google", "timestamp": "2025-09-30T14:00:49.908395"}
+{"role": "user", "content": "/run launch_app notepad\\", "timestamp": "2025-09-30T14:09:36.510676"}
+{"role": "assistant", "content": "\u2705 Launched notepad\\", "timestamp": "2025-09-30T14:09:36.584317"}
+{"role": "user", "content": "/run launch_app notepad", "timestamp": "2025-09-30T14:10:14.669738"}
+{"role": "assistant", "content": "\u2705 Launched notepad", "timestamp": "2025-09-30T14:10:14.732548"}
+{"role": "user", "content": "/run google.com", "timestamp": "2025-09-30T14:10:43.179848"}
+{"role": "assistant", "content": "\u26a0\ufe0f Unknown command: google.com", "timestamp": "2025-09-30T14:10:43.285694"}
+{"role": "user", "content": "/run open_url google.com", "timestamp": "2025-09-30T14:11:00.849342"}
+{"role": "assistant", "content": "Error: cannot import name 'open_url' from 'actions.open_url' (c:\\Users\\harsh\\OneDrive\\Desktop\\PROJECT\\src\\actions\\open_url.py)", "timestamp": "2025-09-30T14:11:00.902975"}

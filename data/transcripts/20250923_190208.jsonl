@@ -1,0 +1,14 @@
+{"role": "user", "content": "what is 2+2?", "timestamp": "2025-09-23T19:02:18.029364"}
+{"role": "user", "content": "calculate 2+2", "timestamp": "2025-09-23T19:02:27.497439"}
+{"role": "assistant", "content": "2 + 2 equals 4.", "timestamp": "2025-09-23T19:02:31.030079"}
+{"role": "user", "content": "capital of france?", "timestamp": "2025-09-23T19:02:44.257053"}
+{"role": "assistant", "content": "The capital of France is Paris.", "timestamp": "2025-09-23T19:02:45.530726"}
+{"role": "user", "content": "what is the capital of france?", "timestamp": "2025-09-23T19:02:54.825096"}
+{"role": "assistant", "content": "The capital of France is Paris.", "timestamp": "2025-09-23T19:02:55.743845"}
+{"role": "user", "content": "what is the 2+2?", "timestamp": "2025-09-23T19:03:09.368193"}
+{"role": "assistant", "content": "2 + 2 equals 4.", "timestamp": "2025-09-23T19:03:10.304176"}
+{"role": "user", "content": "what is 2 +2?", "timestamp": "2025-09-23T19:03:19.546878"}
+{"role": "assistant", "content": "2 + 2 equals 4.", "timestamp": "2025-09-23T19:03:20.468768"}
+{"role": "user", "content": "what is 2+2", "timestamp": "2025-09-23T19:03:34.273604"}
+{"role": "user", "content": "what is 2 + 2?", "timestamp": "2025-09-23T19:03:40.925858"}
+{"role": "assistant", "content": "2 + 2 equals 4.", "timestamp": "2025-09-23T19:03:41.828960"}

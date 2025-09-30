@@ -1,0 +1,561 @@
+2025-09-23 14:18:59,944 - INFO - User: Hello
+2025-09-23 14:19:02,182 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:19:09,831 - INFO - User: How are you?
+2025-09-23 14:19:12,232 - INFO - GPT: I'm just a program, so I don't have feelings, but I'm here and ready to help you! How are you?
+2025-09-23 14:19:20,873 - INFO - User: I am good
+2025-09-23 14:19:21,804 - INFO - GPT: I'm glad to hear that! What’s on your mind today?
+2025-09-23 14:19:36,321 - INFO - User: what is 2+2?
+2025-09-23 14:19:36,330 - INFO - Memory missing for key: 2+2?
+2025-09-23 14:19:48,055 - INFO - User: bye
+2025-09-23 14:19:49,450 - INFO - GPT: Goodbye! If you have more questions later, feel free to come back. Take care!
+2025-09-23 14:20:02,720 - INFO - User: exit
+2025-09-23 14:36:42,328 - INFO - User: Hello
+2025-09-23 14:36:44,791 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:36:49,968 - INFO - User: exit
+2025-09-23 14:42:14,989 - INFO - User: Hello
+2025-09-23 14:42:16,870 - ERROR - GPT error: Connection error.
+2025-09-23 14:42:16,871 - INFO - GPT: Error: Connection error.
+2025-09-23 14:42:56,078 - INFO - User: Hello
+2025-09-23 14:43:01,492 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:43:21,385 - INFO - User: How are you
+2025-09-23 14:43:22,798 - INFO - GPT: I'm just a program, so I don't have feelings, but I'm here and ready to help you! How can I assist you today?
+2025-09-23 14:43:34,282 - INFO - User: AGE?
+2025-09-23 14:43:36,812 - INFO - GPT: I don’t have an age like a human does. I was created by OpenAI and my knowledge was last updated in October 2021. How can I help you today?
+2025-09-23 14:46:20,245 - INFO - User: exit
+2025-09-23 14:49:30,883 - INFO - User: Hello
+2025-09-23 14:49:33,109 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:50:19,376 - INFO - User: Hello
+2025-09-23 14:50:24,069 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:56:46,036 - INFO - User: Hello
+2025-09-23 14:56:47,923 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 15:03:05,407 - INFO - User: Hello
+2025-09-23 15:03:06,923 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 15:07:44,693 - INFO - User: Hello
+2025-09-23 15:07:46,180 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 15:12:32,868 - INFO - User: Hello
+2025-09-23 15:12:34,349 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 15:13:03,792 - INFO - User: Hello
+2025-09-23 15:13:05,007 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 16:20:50,368 - INFO - User: hello bitches
+2025-09-23 16:20:53,724 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 16:21:17,410 - INFO - User: what up? I need some sexies in life, guide me for the same
+2025-09-23 16:21:21,925 - INFO - GPT: It sounds like you're looking to meet new people and perhaps explore romantic interests. Here are a few tips for connecting with others:
+
+1. **Be Yourself**: Authenticity attracts genuine connections. Be confident in who you are.
+
+2. **Socialize**: Engage in social activities, attend events, or participate in groups that interest you. This can help you meet new people.
+
+3. **Online Dating**: Consider using dating apps or websites where you can meet individuals looking for relationships.
+
+4. **Communication**: Practice good communication skills. Listen actively and express your thoughts openly.
+
+5. **Be Respectful**: Always treat others with respect and kindness. Consent and mutual interest are key in any relationship.
+
+6. **Take Care of Yourself**: Focus on self-improvement, whether that's physical fitness, hobbies, or learning new skills. Confidence can be attractive.
+
+If you have any specific questions or need more tailored advice, feel free to ask!
+2025-09-23 16:41:13,339 - INFO - User: Hey
+2025-09-23 16:41:15,958 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 16:41:26,827 - INFO - User: exit
+2025-09-23 17:05:10,535 - INFO - User: hey
+2025-09-23 17:05:10,537 - ERROR - LLM error: ask_llm() missing 1 required positional argument: 'user'
+2025-09-23 17:05:12,133 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:05:41,454 - INFO - User: how are you?
+2025-09-23 17:05:41,456 - ERROR - LLM error: ask_llm() missing 1 required positional argument: 'user'
+2025-09-23 17:05:42,960 - INFO - GPT: I'm just a computer program, so I don't have feelings, but I'm here and ready to help you! How can I assist you today?
+2025-09-23 17:06:28,388 - INFO - User: HEY
+2025-09-23 17:06:28,392 - ERROR - LLM error: ask_llm() missing 1 required positional argument: 'user'
+2025-09-23 17:06:30,167 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:11:26,158 - INFO - User: Hey
+2025-09-23 17:11:26,161 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:11:27,814 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:11:27,857 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:15:31,149 - INFO - User: hey
+2025-09-23 17:15:31,151 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:15:32,519 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:15:32,552 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:20:09,825 - INFO - User: hey
+2025-09-23 17:20:09,828 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:20:11,880 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:20:11,913 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:21:26,722 - INFO - User: hey
+2025-09-23 17:21:26,725 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:21:28,156 - INFO - GPT: Hey! How can I assist you today?
+2025-09-23 17:21:28,197 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:25:56,121 - INFO - User: hey
+2025-09-23 17:25:56,125 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:25:57,742 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:25:57,778 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:26:30,329 - INFO - User: what is your age?
+2025-09-23 17:26:30,330 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:26:30,339 - INFO - Memory missing for key: your age?
+2025-09-23 17:26:30,368 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:32:29,321 - INFO - User: hey
+2025-09-23 17:32:29,324 - ERROR - GPT error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:32:30,734 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:32:30,763 - INFO - GPT: Error: [Errno 2] No such file or directory: 'system_prompt.txt'
+2025-09-23 17:36:43,719 - INFO - User: hey
+2025-09-23 17:36:45,039 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:36:45,150 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:36:51,547 - INFO - User: hey
+2025-09-23 17:36:52,688 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:36:52,848 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:40:45,174 - INFO - User: Hey
+2025-09-23 17:40:46,563 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:40:54,921 - INFO - User: what is 2 + 2
+2025-09-23 17:40:54,928 - INFO - Memory missing for key: 2 + 2
+2025-09-23 17:40:55,984 - INFO - GPT: 2 + 2 equals 4.
+2025-09-23 17:46:45,775 - INFO - User: Hey
+2025-09-23 17:46:48,837 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:46:58,464 - INFO - User: what is 2 + 2?
+2025-09-23 17:46:58,467 - INFO - Memory missing for key: 2 + 2?
+2025-09-23 17:47:10,429 - INFO - User: Hello
+2025-09-23 17:47:11,239 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:47:17,465 - INFO - User: How are you?
+2025-09-23 17:47:18,484 - INFO - GPT: I'm just a computer program, so I don't have feelings, but I'm here and ready to help you! How can I assist you today?
+2025-09-23 17:47:29,824 - INFO - User: what is 2 + 2?
+2025-09-23 17:47:29,834 - INFO - Memory missing for key: 2 + 2?
+2025-09-23 17:52:47,099 - INFO - User: hey
+2025-09-23 17:52:49,031 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 17:52:59,533 - INFO - User: what is 2+2
+2025-09-23 17:52:59,536 - INFO - Memory missing for key: 2+2
+2025-09-23 18:06:54,165 - INFO - User: hey
+2025-09-23 18:06:55,906 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 18:07:07,691 - INFO - User: what is 2+2 ?
+2025-09-23 18:07:07,693 - INFO - Memory missing for key: 2+2 ?
+2025-09-23 18:12:33,385 - INFO - User: hey
+2025-09-23 18:12:34,795 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 18:12:41,496 - INFO - User: what is 2+2?
+2025-09-23 18:12:41,498 - INFO - Memory missing for key: 2+2?
+2025-09-23 18:12:50,275 - INFO - User: calculate 2+2
+2025-09-23 18:12:52,147 - INFO - GPT: 2 + 2 equals 4.
+2025-09-23 18:51:44,582 - INFO - User: hey
+2025-09-23 18:51:46,762 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 18:55:52,050 - INFO - User: what is 2 +2 ?
+2025-09-23 18:55:52,053 - INFO - Memory missing for key: 2 +2 ?
+2025-09-23 19:02:18,031 - INFO - User: what is 2+2?
+2025-09-23 19:02:18,034 - INFO - Memory missing for key: 2+2?
+2025-09-23 19:02:27,499 - INFO - User: calculate 2+2
+2025-09-23 19:02:31,030 - INFO - GPT: 2 + 2 equals 4.
+2025-09-23 19:02:44,258 - INFO - User: capital of france?
+2025-09-23 19:02:45,531 - INFO - GPT: The capital of France is Paris.
+2025-09-23 19:02:54,826 - INFO - User: what is the capital of france?
+2025-09-23 19:02:55,744 - INFO - GPT: The capital of France is Paris.
+2025-09-23 19:03:09,369 - INFO - User: what is the 2+2?
+2025-09-23 19:03:10,304 - INFO - GPT: 2 + 2 equals 4.
+2025-09-23 19:03:19,548 - INFO - User: what is 2 +2?
+2025-09-23 19:03:20,469 - INFO - GPT: 2 + 2 equals 4.
+2025-09-23 19:03:34,275 - INFO - User: what is 2+2
+2025-09-23 19:03:34,279 - INFO - Memory missing for key: 2+2
+2025-09-23 19:03:40,927 - INFO - User: what is 2 + 2?
+2025-09-23 19:03:41,829 - INFO - GPT: 2 + 2 equals 4.
+2025-09-24 14:45:45,184 - INFO - User: hey
+2025-09-24 14:45:51,718 - INFO - GPT: Hello! How can I assist you today?
+2025-09-24 14:46:24,789 - INFO - User: what is my name
+2025-09-24 14:46:26,597 - INFO - GPT: I'm sorry, but I don't have access to personal data about you unless you've shared it in our conversation. If you tell me your name, I'd be happy to use it!
+2025-09-24 14:46:41,957 - INFO - User: what is 2
+2025-09-24 14:46:41,986 - INFO - Memory missing for key: 2
+2025-09-24 15:08:34,127 - INFO - User: what is the time in London ?
+2025-09-24 15:08:41,915 - INFO - GPT: I can't provide real-time information such as the current time. However, you can easily find the current time in London by checking a world clock, your phone, or a search engine. London operates on Greenwich Mean Time (GMT) or British Summer Time (BST) during daylight saving time. BST usually starts at the end of March and ends in late October.
+2025-09-24 15:09:42,836 - INFO - User: What is the average price of ticket for an airline flying from New Delhi to London
+2025-09-24 15:09:48,086 - INFO - GPT: The average price of a ticket for an airline flying from New Delhi to London can vary significantly based on factors such as the time of booking, the time of year, the airline, and whether the flight is direct or has layovers. Typically, prices can range anywhere from around $500 to $1,200 or more for a round-trip economy ticket.
+
+For more accurate pricing, it's advisable to check travel booking websites or airline websites directly, as they will provide the most current prices based on your travel dates and preferences. Keep in mind that prices often fluctuate, so it's good to compare different options and book when you find a price that fits your budget.
+2025-09-24 15:10:30,512 - INFO - User: /run echo hello router
+2025-09-24 15:10:42,792 - INFO - User: /calc 2+2
+2025-09-24 15:15:38,012 - INFO - User: hey how are you
+2025-09-24 15:15:39,908 - INFO - GPT: I'm just a computer program, so I don't have feelings, but I'm here and ready to help you! How can I assist you today?
+2025-09-24 15:15:55,043 - INFO - User: /calc 2 + 2
+2025-09-24 15:26:45,738 - INFO - User: /calc 2 + 2
+2025-09-24 15:26:45,817 - INFO - GPT:  Result: 4
+2025-09-24 15:51:53,339 - INFO - User: downloads
+2025-09-24 15:51:56,307 - INFO - GPT: It seems like you are looking for information related to "downloads." Could you please provide more context or specify what you need help with regarding downloads? Are you looking for information on how to download something, statistics on downloads, or something else?
+2025-09-24 16:34:45,726 - INFO - User: /run start https://example.com
+2025-09-24 16:34:46,062 - INFO - GPT:  Command output:
+
+2025-09-24 16:35:54,950 - INFO - User: Hello AI what is 2+2
+2025-09-24 16:35:57,286 - INFO - GPT: Hello! 2 + 2 equals 4. If you have any more questions or need assistance with something else, feel free to ask!
+2025-09-24 16:36:58,220 - INFO - User: /run time
+2025-09-24 16:37:03,306 - INFO - GPT:  Error: Command 'time' timed out after 5 seconds
+2025-09-24 16:37:19,811 - INFO - User: /run calc 2 + 2
+2025-09-24 16:37:20,929 - INFO - GPT:  Command output:
+
+2025-09-24 16:37:39,747 - INFO - User: /run calc 2+2
+2025-09-24 16:37:40,557 - INFO - GPT:  Command output:
+
+2025-09-24 16:37:53,484 - INFO - User: calculate 2 +2
+2025-09-24 16:37:54,548 - INFO - GPT: 2 + 2 equals 4.
+2025-09-24 16:38:11,045 - INFO - User: /run microsoft edge
+2025-09-24 16:38:11,156 - INFO - GPT:  Command failed:
+'microsoft' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 16:38:19,693 - INFO - User: /run notepad
+2025-09-24 16:38:20,206 - INFO - GPT:  Command output:
+
+2025-09-24 16:39:45,966 - INFO - User: /run facebook.com
+2025-09-24 16:39:46,061 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:00:12,644 - INFO - User: /run facebook.com
+2025-09-24 17:00:12,773 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:00:21,915 - INFO - User: /run google.com
+2025-09-24 17:00:21,990 - INFO - GPT:  Command failed:
+'google.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:00:31,285 - INFO - User: /run time
+2025-09-24 17:00:36,391 - INFO - GPT:  Error: Command 'time' timed out after 5 seconds
+2025-09-24 17:00:44,672 - INFO - User: what is the time
+2025-09-24 17:00:47,177 - INFO - GPT: I don't have real-time capabilities to check the current time. You can check the time on your device or through a clock. If you need assistance with something else, feel free to ask!
+2025-09-24 17:05:44,683 - INFO - User: /run facebook.com
+2025-09-24 17:05:44,761 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:05:57,112 - INFO - User: /run time
+2025-09-24 17:06:02,228 - INFO - GPT:  Error: Command 'time' timed out after 5 seconds
+2025-09-24 17:10:15,226 - INFO - User: /run notepad
+2025-09-24 17:10:15,808 - INFO - GPT:  Command output:
+
+2025-09-24 17:13:27,261 - INFO - User: /run notepad
+2025-09-24 17:13:27,847 - INFO - GPT:  Command output:
+
+2025-09-24 17:29:55,671 - INFO - User: /run notepad
+2025-09-24 17:29:55,717 - INFO - GPT:  Launched app: notepad
+2025-09-24 17:30:13,003 - INFO - User: /run facebook.com
+2025-09-24 17:30:13,106 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:30:25,015 - INFO - User: /open chrome
+2025-09-24 17:30:27,278 - INFO - GPT: I'm unable to open applications or interact with software directly. However, I can guide you on how to open Chrome or answer questions you may have. Would you like some help with that?
+2025-09-24 17:37:19,907 - INFO - User: images
+2025-09-24 17:37:22,663 - INFO - GPT: It seems like you're looking for images. Unfortunately, I can't browse the internet or display images directly. However, I can help you with descriptions, information, or ideas about images. If you have a specific topic in mind, feel free to let me know!
+2025-09-24 17:49:00,768 - INFO - User: /run facebook.com
+2025-09-24 17:49:00,874 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 17:49:14,048 - INFO - User: /run time
+2025-09-24 17:49:19,111 - INFO - GPT:  Error: Command 'time' timed out after 5 seconds
+2025-09-24 18:02:49,459 - INFO - User: open chrome
+2025-09-24 18:02:53,485 - INFO - GPT: I can't directly interact with applications on your device, but I can guide you on how to open Google Chrome. 
+
+If you're using a Windows computer, you can open Chrome by:
+
+1. Clicking on the Start menu (the Windows icon) at the bottom-left corner of your screen.
+2. Typing "Chrome" into the search bar.
+3. Clicking on "Google Chrome" when it appears in the search results.
+
+If you're on a Mac, you can:
+
+1. Open Finder.
+2. Go to the Applications folder.
+3. Find and double-click on "Google Chrome."
+
+If you need help with anything specific in Chrome, feel free to ask!
+2025-09-24 18:03:07,376 - INFO - User: launch chrome
+2025-09-24 18:03:12,432 - INFO - GPT: I can't launch applications directly, but I can guide you on how to do it! If you're using a Windows computer, you can open Google Chrome by following these steps:
+
+1. Click on the Start menu (Windows icon) in the bottom-left corner of your screen.
+2. Type "Chrome" or "Google Chrome" in the search bar.
+3. Click on the Google Chrome app from the search results.
+
+If you're on a Mac, you can:
+
+1. Open Finder.
+2. Go to the Applications folder.
+3. Find and double-click on Google Chrome.
+
+Alternatively, if you have a shortcut on your desktop, you can just double-click that.
+
+Let me know if you need further assistance!
+2025-09-24 18:03:20,595 - INFO - User: /run chrome
+2025-09-24 18:03:20,740 - INFO - GPT:  Command failed:
+'chrome' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:12:46,305 - INFO - User: /run facebook.com
+2025-09-24 18:12:46,367 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:14:18,209 - INFO - User: /run facebook.com
+2025-09-24 18:14:18,257 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:14:31,301 - INFO - User: /run chrome
+2025-09-24 18:14:31,369 - INFO - GPT:  Command failed:
+'chrome' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:43:59,361 - INFO - User: /run facebbok.com
+2025-09-24 18:43:59,449 - INFO - GPT:  Command failed:
+'facebbok.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:44:09,795 - INFO - User: /run facebook.com
+2025-09-24 18:44:09,867 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-24 18:49:03,928 - INFO - User: /run notepad
+2025-09-24 18:49:03,996 - INFO - GPT:  Launched app: notepad
+2025-09-26 17:05:12,145 - INFO - User: /run facebook.com
+2025-09-26 17:05:12,265 - INFO - GPT:  Command failed:
+'facebook.com' is not recognized as an internal or external command,
+operable program or batch file.
+2025-09-26 17:05:19,541 - INFO - User: /run notepad
+2025-09-26 17:05:19,603 - INFO - GPT:  Launched app: notepad
+2025-09-26 17:48:22,089 - INFO - User: /run time
+2025-09-26 17:48:22,099 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:48:22,142 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:48:32,136 - INFO - User: /run facebook.com
+2025-09-26 17:48:32,149 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:48:32,205 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:55:11,380 - INFO - User: /run time
+2025-09-26 17:55:11,394 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:55:11,438 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:01,073 - INFO - User: /run time
+2025-09-26 17:56:01,083 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:01,118 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:23,080 - INFO - User: /run facebook.com
+2025-09-26 17:56:23,096 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:23,128 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:28,505 - INFO - User: /run notepad
+2025-09-26 17:56:28,520 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:56:28,583 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:58:46,779 - INFO - User: /run notepad
+2025-09-26 17:58:46,788 - ERROR - GPT error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 17:58:46,827 - INFO - GPT: Error: cannot access local variable 'command' where it is not associated with a value
+2025-09-26 18:04:19,218 - INFO - User: /run notepad
+2025-09-26 18:04:19,268 - INFO - GPT:  Launched app: notepad
+2025-09-26 18:04:42,371 - INFO - User: /run time
+2025-09-26 18:04:47,463 - INFO - GPT:  Error: Command 'time' timed out after 5 seconds
+2025-09-26 18:55:59,029 - INFO - User: /run time
+2025-09-26 18:55:59,037 - ERROR - GPT error: cannot import name 'get_time' from 'actions.time' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\time.py)
+2025-09-26 18:55:59,088 - INFO - GPT: Error: cannot import name 'get_time' from 'actions.time' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\time.py)
+2025-09-26 18:58:33,589 - INFO - User: /run time
+2025-09-26 18:58:33,593 - ERROR - GPT error: type object 'datetime.datetime' has no attribute 'datetime'
+2025-09-26 18:58:33,635 - INFO - GPT: Error: type object 'datetime.datetime' has no attribute 'datetime'
+2025-09-26 18:59:39,802 - INFO - User: /run time
+2025-09-26 18:59:39,847 - INFO - GPT: 2025-09-26 18:59:39
+2025-09-26 18:59:59,571 - INFO - User: /run facebook.com
+2025-09-26 18:59:59,661 - INFO - GPT:  Unknown command: facebook.com
+2025-09-26 19:00:44,438 - INFO - User: /run open_url facebook.com
+2025-09-26 19:00:44,452 - ERROR - GPT error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-26 19:00:44,486 - INFO - GPT: Error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-26 19:04:33,443 - INFO - User: /run remember name Shubh
+2025-09-26 19:04:33,475 - ERROR - GPT error: no such table: facts
+2025-09-26 19:04:33,505 - INFO - GPT: Error: no such table: facts
+2025-09-26 19:05:21,322 - INFO - User: /run remember name Shubh
+2025-09-26 19:05:21,335 - ERROR - GPT error: no such table: facts
+2025-09-26 19:05:21,366 - INFO - GPT: Error: no such table: facts
+2025-09-26 19:09:36,035 - INFO - User: /run remember Shubh
+2025-09-26 19:09:36,118 - INFO - GPT:  Unknown command: remember Shubh
+2025-09-26 19:15:52,072 - INFO - User: /run remember name Shubh
+2025-09-26 19:15:52,169 - INFO - GPT:  Remembered name.
+2025-09-26 19:15:57,398 - INFO - User: /run recall
+2025-09-26 19:15:57,431 - INFO - GPT:  Unknown command: recall
+2025-09-26 19:16:12,279 - INFO - User: /run recall name
+2025-09-26 19:16:12,357 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-26 19:16:22,663 - INFO - User: what is my name?
+2025-09-26 19:16:28,808 - INFO - GPT: I'm sorry, but I don't know your name unless you tell me. How can I assist you today?
+2025-09-26 19:16:35,187 - INFO - User: what is name?
+2025-09-26 19:16:35,204 - INFO - Memory missing for key: name?
+2025-09-27 00:32:30,880 - INFO - User: /run recall name
+2025-09-27 00:32:30,956 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-27 00:32:44,558 - INFO - User: what is my name?
+2025-09-27 00:32:48,412 - ERROR - GPT error: Connection error.
+2025-09-27 00:32:48,436 - INFO - GPT: Error: Connection error.
+2025-09-27 00:33:02,393 - INFO - User: what is my name?
+2025-09-27 00:33:05,224 - INFO - GPT: I don't have access to personal information about you, so I don't know your name. However, if you'd like to share it or ask me something else, feel free!
+2025-09-27 01:12:21,663 - INFO - User: /run recall
+2025-09-27 01:12:21,749 - INFO - GPT:  Unknown command: recall
+2025-09-27 01:12:37,531 - INFO - User: /run recall name
+2025-09-27 01:12:37,605 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-27 01:17:02,717 - INFO - User: /run recall name
+2025-09-27 01:17:02,777 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-27 01:17:16,090 - INFO - User: /run recall all
+2025-09-27 01:17:16,150 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-27 01:31:50,963 - INFO - User: /run recall all
+2025-09-27 01:31:50,972 - ERROR - GPT error: cannot import name 'recall_all_raw' from 'memory.db' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\memory\db.py)
+2025-09-27 01:31:51,024 - INFO - GPT: Error: cannot import name 'recall_all_raw' from 'memory.db' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\memory\db.py)
+2025-09-27 01:42:02,498 - INFO - User: /run recall all
+2025-09-27 01:58:19,354 - INFO - User: /run recall all
+2025-09-27 01:59:09,174 - INFO - User: /run recall all
+2025-09-27 02:01:48,623 - INFO - User: /run recall all
+2025-09-27 02:07:11,717 - INFO - User: /run recall all
+2025-09-27 02:07:11,799 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-27 02:07:28,413 - INFO - User: /run remember age 19
+2025-09-27 02:07:28,545 - INFO - GPT:  Remembered age.
+2025-09-27 02:07:37,959 - INFO - User: /run recall all
+2025-09-27 02:07:38,023 - INFO - GPT:  age: 19 (updated 2025-09-27T02:07:28.423999)
+ name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-29 14:28:15,147 - INFO - User: /run time
+2025-09-29 14:28:15,170 - INFO - GPT: 2025-09-29 14:28:15
+2025-09-29 14:28:29,191 - INFO - User: /run recall name
+2025-09-29 14:43:31,452 - INFO - User: /run recall all
+2025-09-29 14:43:31,533 - INFO - GPT:  age: 19 (updated 2025-09-27T02:07:28.423999)
+ name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-29 14:43:43,295 - INFO - User: /run recall name
+2025-09-29 14:52:37,017 - INFO - User: /run recall all
+2025-09-29 14:52:37,096 - INFO - GPT:  age: 19 (updated 2025-09-27T02:07:28.423999)
+ name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-29 14:52:42,438 - INFO - User: /run recalll name
+2025-09-29 14:52:42,568 - INFO - GPT:  Unknown command: recalll name
+2025-09-29 14:52:49,483 - INFO - User: /run recall name
+2025-09-29 14:52:49,542 - INFO - GPT: 
+2025-09-29 15:12:11,774 - INFO - User: /run recall name
+2025-09-29 15:12:11,868 - INFO - GPT:  name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-29 15:12:29,380 - INFO - User: /run recall age
+2025-09-29 15:12:29,439 - INFO - GPT:  age: 19 (updated 2025-09-27T02:07:28.423999)
+2025-09-29 16:37:36,032 - INFO - User: exit
+2025-09-29 16:38:12,809 - INFO - User: /run open google
+2025-09-29 16:38:12,889 - INFO - GPT:  Unknown command: open google
+2025-09-29 16:38:28,680 - INFO - User: /run chrome
+2025-09-29 16:38:28,712 - INFO - GPT:  Unknown command: chrome
+2025-09-29 16:38:36,371 - INFO - User: /run notepad
+2025-09-29 16:38:36,412 - INFO - GPT:  Unknown command: notepad
+2025-09-29 16:38:47,299 - INFO - User: /run open notepad
+2025-09-29 16:38:47,333 - INFO - GPT:  Unknown command: open notepad
+2025-09-29 16:41:11,932 - INFO - User: /run launch notepad
+2025-09-29 16:41:11,967 - INFO - GPT:  Unknown command: launch notepad
+2025-09-29 16:41:20,270 - INFO - User: launch noteopad
+2025-09-29 16:41:28,659 - INFO - GPT: It seems like you want to open Notepad, which is a text editor available on Windows operating systems. However, as an AI text-based assistant, I cannot directly execute programs on your device. 
+
+To open Notepad on Windows, you can follow these steps:
+
+1. Press the **Windows key** on your keyboard or click on the **Start menu**.
+2. Type "Notepad" into the search bar.
+3. Click on the **Notepad** application from the search results.
+
+Alternatively, you can press **Windows + R** to open the Run dialog, then type `notepad` and hit **Enter**.
+
+If you have any questions or need help with something else, feel free to ask!
+2025-09-29 16:41:37,829 - INFO - User: launch notepad
+2025-09-29 16:41:42,500 - INFO - GPT: I can't directly interact with your computer or launch applications like Notepad. However, I can guide you on how to do it!
+
+If you're using Windows, you can launch Notepad by following these steps:
+
+1. Press the Windows key on your keyboard or click the Start button.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad app when it appears in the search results.
+
+Alternatively, you can also open it by pressing `Windows + R` to open the Run dialog, then typing `notepad` and hitting Enter.
+
+Let me know if you need any more help!
+2025-09-29 16:41:52,566 - INFO - User: /run launch notepad
+2025-09-29 16:41:52,615 - INFO - GPT:  Unknown command: launch notepad
+2025-09-29 16:42:22,658 - INFO - User: /run notepad
+2025-09-29 16:42:22,695 - INFO - GPT:  Unknown command: notepad
+2025-09-29 16:42:44,949 - INFO - User: /run facebook.com
+2025-09-29 16:42:44,993 - INFO - GPT:  Unknown command: facebook.com
+2025-09-29 16:44:51,984 - INFO - User: /run launch_app notepad
+2025-09-29 16:44:51,999 - ERROR - GPT error: cannot import name 'launch_app' from 'actions.launch_app' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\launch_app.py)
+2025-09-29 16:44:52,031 - INFO - GPT: Error: cannot import name 'launch_app' from 'actions.launch_app' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\launch_app.py)
+2025-09-29 16:45:01,514 - INFO - User: /run launch app notepad
+2025-09-29 16:45:01,559 - INFO - GPT:  Unknown command: launch app notepad
+2025-09-29 17:00:57,887 - INFO - User: /run time
+2025-09-29 17:00:57,916 - INFO - GPT: 2025-09-29 17:00:57
+2025-09-29 17:01:06,488 - INFO - User: /run facebook.com
+2025-09-29 17:01:06,540 - INFO - GPT:  Unknown command: facebook.com
+2025-09-29 17:01:15,956 - INFO - User: /run open facebook.com
+2025-09-29 17:01:15,987 - INFO - GPT:  Unknown command: open facebook.com
+2025-09-29 17:02:18,199 - INFO - User: /run notepad
+2025-09-29 17:02:18,249 - INFO - GPT:  Unknown command: notepad
+2025-09-29 17:03:40,580 - INFO - User: /run notepad
+2025-09-29 17:03:40,648 - INFO - GPT:  Unknown command: notepad
+2025-09-29 17:04:23,246 - INFO - User: /run launch notepad
+2025-09-29 17:04:23,275 - INFO - GPT:  Unknown command: launch notepad
+2025-09-29 17:04:36,317 - INFO - User: why notepad is not opening?
+2025-09-29 17:04:51,456 - INFO - GPT: If Notepad is not opening on your computer, there could be several reasons for this issue. Here are some common troubleshooting steps you can take to resolve the problem:
+
+1. **Check Task Manager**:
+   - Open Task Manager by pressing `Ctrl + Shift + Esc`.
+   - Look for any instances of Notepad running in the Processes tab. If you see it, select it and click on "End Task" to close it, then try reopening Notepad.
+
+2. **Try Opening from Different Places**:
+   - Use the Run dialog (press `Windows + R`), type `notepad`, and press Enter.
+   - Search for Notepad in the Start menu and try launching it from there.
+
+3. **Check for Corrupt Installation**:
+   - Notepad may be corrupted. You can try to repair or reset the app:
+     - Go to Settings > Apps > Apps & features, find Notepad in the list, click on it, and then select "Advanced options." From there, you can repair or reset the app.
+
+4. **System File Checker**:
+   - There may be system file issues affecting Notepad. Run the System File Checker:
+     1. Open Command Prompt as an administrator (search for cmd, right-click, and select "Run as administrator").
+     2. Type `sfc /scannow` and press Enter. This will scan for and attempt to repair corrupted system files.
+
+5. **Check for Windows Updates**:
+   - Make sure your Windows is up to date, as updates can fix bugs that might affect Notepad.
+
+6. **User Account Control (UAC)**:
+   - If you have UAC enabled, it may impact applications. Try running Notepad as an administrator (right-click on Notepad and select "Run as administrator").
+
+7. **Reinstall Notepad**:
+   - If none of the above solutions work, you can try uninstalling and reinstalling Notepad:
+     - Go to Settings > Apps > Apps & features, find Notepad, and click "Uninstall". Afterward, go to the Microsoft Store to reinstall it.
+
+8. **Check for Third-Party Software Conflicts**:
+   - Sometimes, third-party software (like antivirus or other programs) might interfere. Try disabling such software to see if Notepad opens.
+
+If you've tried all of these methods and Notepad still won't open, there may be deeper issues with your operating system, and you might need to consider seeking technical support or reinstalling Windows as a last resort.
+2025-09-29 17:05:12,795 - INFO - User: /run notepad
+2025-09-29 17:05:12,826 - INFO - GPT:  Unknown command: notepad
+2025-09-29 17:10:21,358 - INFO - User: /run notepad
+2025-09-29 17:10:21,393 - INFO - GPT:  Unknown command: notepad
+2025-09-29 17:26:06,486 - INFO - User: /run time today
+2025-09-29 17:26:06,521 - INFO - GPT: 2025-09-29 17:26:06
+2025-09-29 17:26:15,873 - INFO - User: /run open_url google
+2025-09-29 17:26:15,885 - ERROR - GPT error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-29 17:26:15,920 - INFO - GPT: Error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-29 17:26:52,123 - INFO - User: /run find_file notepad
+2025-09-29 17:26:52,134 - ERROR - GPT error: cannot import name 'find_file' from 'actions.find_file' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\find_file.py)
+2025-09-29 17:26:52,173 - INFO - GPT: Error: cannot import name 'find_file' from 'actions.find_file' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\find_file.py)
+2025-09-29 17:27:02,780 - INFO - User: /run open google.com
+2025-09-29 17:27:02,836 - INFO - GPT:  Unknown command: open google.com
+2025-09-29 17:32:22,761 - INFO - User: /run remember My name Arnav
+2025-09-29 17:32:22,824 - INFO - GPT:  Remembered My.
+2025-09-30 00:57:08,088 - INFO - User: /run notepad
+2025-09-30 00:57:08,173 - INFO - GPT:  Unknown command: notepad
+2025-09-30 01:04:27,377 - INFO - User: /run launch_app notepad
+2025-09-30 01:04:27,416 - INFO - GPT:  Launched app: notepad
+2025-09-30 01:04:46,147 - INFO - User: /run launch_app chrome
+2025-09-30 01:04:46,244 - INFO - GPT:  Launched app: chrome
+2025-09-30 01:14:10,115 - INFO - User: /run launch_app notepad
+2025-09-30 01:14:10,195 - INFO - GPT:  Launched notepad
+2025-09-30 01:14:24,853 - INFO - User: /run launch_app chrome
+2025-09-30 01:14:24,913 - INFO - GPT:  Launched chrome
+2025-09-30 01:17:06,459 - INFO - User: /run launch_app notepad
+2025-09-30 01:17:06,503 - INFO - GPT:  Launched notepad
+2025-09-30 01:17:26,448 - INFO - User: /run launch_app chrome
+2025-09-30 01:17:26,506 - INFO - GPT:  Launched chrome
+2025-09-30 01:18:09,805 - INFO - User: /run recall all
+2025-09-30 01:18:09,922 - INFO - GPT:  My: name Arnav (updated 2025-09-29T17:32:22.778467)
+ age: 19 (updated 2025-09-27T02:07:28.423999)
+ name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-30 01:18:24,162 - INFO - User: /run delete my
+2025-09-30 01:18:24,277 - INFO - GPT:  Unknown command: delete my
+2025-09-30 01:18:57,812 - INFO - User: /run delete memory my
+2025-09-30 01:18:57,888 - INFO - GPT:  Unknown command: delete memory my
+2025-09-30 01:58:59,700 - INFO - User: /run recall all
+2025-09-30 01:58:59,792 - INFO - GPT:  My: name Arnav (updated 2025-09-29T17:32:22.778467)
+ age: 19 (updated 2025-09-27T02:07:28.423999)
+ name: Shubh (updated 2025-09-26T19:15:52.084130)
+2025-09-30 01:59:11,689 - INFO - User: /run launch_app notepad
+2025-09-30 01:59:11,803 - INFO - GPT:  Launched notepad
+2025-09-30 14:00:49,806 - INFO - User: /run launch_app google
+2025-09-30 14:00:49,911 - INFO - GPT:  Launched google
+2025-09-30 14:09:36,512 - INFO - User: /run launch_app notepad\
+2025-09-30 14:09:36,586 - INFO - GPT:  Launched notepad\
+2025-09-30 14:10:14,671 - INFO - User: /run launch_app notepad
+2025-09-30 14:10:14,734 - INFO - GPT:  Launched notepad
+2025-09-30 14:10:43,181 - INFO - User: /run google.com
+2025-09-30 14:10:43,288 - INFO - GPT:  Unknown command: google.com
+2025-09-30 14:11:00,850 - INFO - User: /run open_url google.com
+2025-09-30 14:11:00,861 - ERROR - GPT error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-30 14:11:00,903 - INFO - GPT: Error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-30 14:13:19,543 - INFO - User: /run open_url1123 google.com
+2025-09-30 14:13:19,636 - INFO - GPT:  Unknown command: open_url1123 google.com
+2025-09-30 14:14:03,691 - INFO - User: /run open_url123 google.com
+2025-09-30 14:14:03,701 - ERROR - GPT error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-30 14:14:03,742 - INFO - GPT: Error: cannot import name 'open_url' from 'actions.open_url' (c:\Users\harsh\OneDrive\Desktop\PROJECT\src\actions\open_url.py)
+2025-09-30 14:15:19,554 - INFO - User: /run open_url123 google
+2025-09-30 14:15:19,868 - INFO - GPT:  Opened URL: http://google
+2025-09-30 14:20:11,040 - INFO - User: /run launch_app chrome
+2025-09-30 14:20:11,132 - INFO - GPT:  Launched chrome

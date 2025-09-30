@@ -1,0 +1,2 @@
+{"role": "user", "content": "/run remember name Shubh", "timestamp": "2025-09-26T19:05:21.319842"}
+{"role": "assistant", "content": "Error: no such table: facts", "timestamp": "2025-09-26T19:05:21.364239"}

@@ -1,0 +1,13 @@
+# AI Chatbot (GUI + Memory)
+
+A simple AI chatbot with a Tkinter-based GUI and SQLite-powered memory.  
+It uses the OpenAI API to respond to messages, and you can make the bot "remember" facts persistently.
+
+---
+
+## 🚀 Quickstart
+
+### 1. Clone the project
+```bash
+git clone <your-repo-url>
+cd PROJECT

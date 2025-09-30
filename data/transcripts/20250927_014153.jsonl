@@ -1,0 +1,2 @@
+{"role": "user", "content": "/run recall all", "timestamp": "2025-09-27T01:42:02.495848"}
+{"role": "assistant", "content": {"type": "memory_list", "data": [["name", "Shubh", "2025-09-26T19:15:52.084130"]]}, "timestamp": "2025-09-27T01:42:02.565816"}

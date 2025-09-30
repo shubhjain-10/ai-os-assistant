@@ -1,0 +1,10 @@
+2025-09-23 14:25:53,298 - INFO - User: Hello
+2025-09-23 14:25:56,520 - INFO - GPT: Hello! How can I assist you today?
+2025-09-23 14:26:04,008 - INFO - User: How are you?
+2025-09-23 14:26:05,651 - INFO - GPT: I'm just a computer program, so I don't have feelings, but I'm here and ready to help you! How about you? How are you doing?
+2025-09-23 14:26:14,180 - INFO - User: I am fine
+2025-09-23 14:26:14,930 - INFO - GPT: Glad to hear that! What’s on your mind today?
+2025-09-23 14:26:34,157 - INFO - User: Bye
+2025-09-23 14:26:35,308 - INFO - GPT: Goodbye! If you ever need assistance, feel free to come back. Have a great day!
+2025-09-23 14:26:38,946 - INFO - User: exit
+2025-09-23 14:30:44,239 - INFO - User: exit

@@ -1,0 +1,9 @@
+{"role": "user", "content": "/run remember name Shubh", "timestamp": "2025-09-26T19:15:52.069456"}
+{"role": "assistant", "content": "\u2705 Remembered name.", "timestamp": "2025-09-26T19:15:52.167878"}
+{"role": "user", "content": "/run recall", "timestamp": "2025-09-26T19:15:57.397003"}
+{"role": "assistant", "content": "\u26a0\ufe0f Unknown command: recall", "timestamp": "2025-09-26T19:15:57.429688"}
+{"role": "user", "content": "/run recall name", "timestamp": "2025-09-26T19:16:12.277385"}
+{"role": "assistant", "content": "\ud83d\udccc name: Shubh (updated 2025-09-26T19:15:52.084130)", "timestamp": "2025-09-26T19:16:12.356085"}
+{"role": "user", "content": "what is my name?", "timestamp": "2025-09-26T19:16:22.661592"}
+{"role": "assistant", "content": "I'm sorry, but I don't know your name unless you tell me. How can I assist you today?", "timestamp": "2025-09-26T19:16:28.806762"}
+{"role": "user", "content": "what is name?", "timestamp": "2025-09-26T19:16:35.185541"}
