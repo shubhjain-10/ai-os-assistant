@@ -559,3 +559,6 @@ If you've tried all of these methods and Notepad still won't open, there may be 
 2025-09-30 14:15:19,868 - INFO - GPT:  Opened URL: http://google
 2025-09-30 14:20:11,040 - INFO - User: /run launch_app chrome
 2025-09-30 14:20:11,132 - INFO - GPT:  Launched chrome
+2025-09-30 16:02:51,163 - INFO - User: hi
+2025-09-30 16:02:55,349 - ERROR - GPT error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************KrgA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-30 16:02:55,376 - INFO - GPT: Error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************KrgA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}

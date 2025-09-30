@@ -1,7 +1,7 @@
 import openai
 import os
 from openai import OpenAI
-from load_dotenv import dotenv
+from load_dotenv import dotenv  
 
 load_dotenv()  # Load .env file if present
 
