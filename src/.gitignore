@@ -1,1 +1,44 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.env/
+venv/
+ENV/
+env/
+.venv/
+
+# Logs
+*.log
+
+# IDE / editor settings
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.so
+*.dll
+*.exe
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Database / local state
+*.db
+*.sqlite3
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore environment variables file
 .env
