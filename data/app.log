@@ -570,3 +570,397 @@ If you've tried all of these methods and Notepad still won't open, there may be 
 2025-09-30 16:09:54,677 - INFO - GPT: Error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************KrgA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
 2025-09-30 16:10:10,440 - INFO - User: hi
 2025-09-30 16:10:12,070 - INFO - GPT: Hello! How can I assist you today?
+2025-09-30 17:17:34,185 - INFO - User: /run open_url google
+2025-09-30 17:17:34,257 - INFO - GPT:  Unknown command: open_url google
+2025-09-30 17:18:28,363 - INFO - User: /run open_url google
+2025-09-30 17:18:28,396 - INFO - GPT:  Unknown command: open_url google
+2025-09-30 17:19:22,595 - INFO - User: /run google
+2025-09-30 17:19:22,658 - INFO - GPT:  Unknown command: google
+2025-09-30 17:19:30,063 - INFO - User: /run open_url google
+2025-09-30 17:19:30,262 - INFO - GPT:  Opened URL: http://google
+2025-09-30 17:20:06,334 - INFO - User: /run open_url google.com
+2025-09-30 17:20:06,408 - INFO - GPT:  Opened URL: http://google.com
+2025-09-30 17:20:46,995 - INFO - User: /run launch_app chrome
+2025-09-30 17:20:47,056 - INFO - GPT:  Launched chrome
+2025-09-30 17:21:13,592 - INFO - User: /run launch notepad
+2025-09-30 17:21:13,637 - INFO - GPT:  Unknown command: launch notepad
+2025-09-30 17:21:25,105 - INFO - User: /run launch_app notepad
+2025-09-30 17:21:25,163 - INFO - GPT:  Launched notepad
+2025-09-30 17:22:50,016 - INFO - User: /run find_file average cm
+2025-09-30 17:22:50,065 - INFO - GPT:  Unknown command: find_file average cm
+2025-09-30 17:23:12,566 - INFO - User: /run time
+2025-09-30 17:23:12,630 - INFO - GPT: 2025-09-30 17:23:12
+2025-09-30 17:45:19,308 - INFO - User: launch notepad
+2025-09-30 17:45:26,496 - INFO - GPT: I can't directly launch applications like Notepad since I don't have the ability to interact with your system. However, I can guide you on how to do it.
+
+On Windows, you can open Notepad by following these steps:
+
+1. Click on the Start menu (Windows icon) or press the Windows key on your keyboard.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad app from the search results.
+
+Alternatively, you can also press `Windows + R` to open the Run dialog, type `notepad`, and press Enter.
+
+If you're using a different operating system or need assistance with something specific within Notepad, let me know!
+2025-09-30 17:45:40,934 - INFO - User: launch chrome
+2025-09-30 17:45:46,319 - INFO - GPT: I can't directly launch applications on your device, but I can guide you on how to open Google Chrome. 
+
+If you're using:
+
+- **Windows**: Click on the Start menu and type "Chrome" in the search bar. Click on "Google Chrome" when it appears in the results.
+- **Mac**: Open Finder, go to the Applications folder, and double-click on "Google Chrome."
+- **Linux**: You can usually find it in the applications menu. Alternatively, you can open a terminal and type `google-chrome` to launch it.
+- **Mobile (iOS/Android)**: Tap on the Google Chrome app icon on your home screen or app drawer.
+
+Let me know if you need help with something else!
+2025-09-30 17:46:06,927 - INFO - User: open notepad
+2025-09-30 17:46:10,730 - INFO - GPT: I'm unable to directly open applications on your device, such as Notepad. However, I can guide you on how to do it:
+
+1. **For Windows:**
+   - Press `Windows + R` to open the Run dialog.
+   - Type `notepad` and hit `Enter`.
+
+2. **For macOS:**
+   - You can use a text editor like TextEdit. Open Spotlight Search by pressing `Command + Space`, type `TextEdit`, and hit `Enter`.
+
+If you need help with anything specific to write in Notepad, feel free to ask!
+2025-09-30 17:49:36,229 - INFO - User: launch notepad.exe
+2025-09-30 17:49:40,802 - INFO - GPT: I can't execute programs or launch applications directly. However, I can guide you on how to open Notepad on your computer:
+
+### For Windows:
+1. Press `Windows + R` to open the Run dialog.
+2. Type `notepad` and press `Enter`.
+
+### For Mac:
+- Notepad is not available on macOS, but you can use TextEdit. To open TextEdit:
+1. Press `Command + Space` to open Spotlight.
+2. Type `TextEdit` and press `Enter`.
+
+Let me know if you need any further assistance!
+2025-09-30 17:49:46,662 - INFO - User: launch notepad
+2025-09-30 17:49:49,483 - INFO - GPT: Im unable to directly launch applications on your computer. However, I can guide you on how to do it!
+
+If you're using Windows, you can open Notepad by:
+
+1. Pressing the **Windows key** on your keyboard or clicking the **Start** button.
+2. Typing "Notepad" in the search bar.
+3. Clicking on the Notepad app when it appears in the search results.
+
+Alternatively, you can run it by pressing **Windows + R** to open the Run dialog, typing "notepad," and then pressing **Enter**.
+
+If you need help with anything else, feel free to ask!
+2025-09-30 17:49:53,002 - INFO - User: start notepad
+2025-09-30 17:49:56,141 - INFO - GPT: I'm unable to directly start applications like Notepad on your device. However, I can guide you on how to do it!
+
+If you're using Windows:
+
+1. Press `Windows + R` to open the Run dialog.
+2. Type `notepad` and hit Enter.
+
+Alternatively, you can also:
+
+1. Click on the Start menu.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad app from the list to open it.
+
+If you need help with anything specific to Notepad, feel free to ask!
+2025-09-30 17:50:14,199 - INFO - User: notepad
+2025-09-30 17:50:16,588 - INFO - GPT: It seems like you're mentioning Notepad, which is a simple text editing application commonly found on Windows operating systems. Notepad allows users to create and edit plain text files without any formatting. It's useful for tasks such as taking quick notes, writing scripts, or editing configuration files.
+
+If you have specific questions or need assistance with Notepad (or text editing in general), feel free to ask!
+2025-09-30 17:56:39,951 - INFO - User: launch notepad
+2025-09-30 17:56:42,930 - INFO - GPT: I'm unable to launch applications directly, but I can guide you on how to do it! If youre using Windows, you can launch Notepad by following these steps:
+
+1. Press the Windows key on your keyboard or click on the Start menu.
+2. Type Notepad into the search bar.
+3. Click on the Notepad application from the search results to open it.
+
+Alternatively, you can press `Windows + R` to open the Run dialog, type `notepad`, and hit Enter.
+
+Let me know if you need further assistance!
+2025-09-30 17:56:49,748 - INFO - User: open notepad
+2025-09-30 17:56:52,300 - INFO - GPT: I'm unable to open applications like Notepad directly. However, I can guide you on how to do it:
+
+### For Windows:
+1. Press `Windows + R` to open the Run dialog.
+2. Type `notepad` and press `Enter`.
+
+### For Mac:
+1. Open Finder.
+2. Go to Applications > TextEdit.
+
+If you need help with something specific in Notepad or TextEdit, feel free to ask!
+2025-09-30 17:59:57,959 - INFO - User: launch notepad
+2025-09-30 18:00:01,507 - INFO - GPT: I can't directly launch applications on your device. However, I can guide you on how to open Notepad:
+
+### For Windows:
+1. Press `Windows + R` to open the Run dialog.
+2. Type `notepad` and press Enter.
+
+### For macOS:
+Notepad is not available on macOS, but you can use TextEdit:
+1. Open Finder.
+2. Go to Applications.
+3. Open TextEdit.
+
+### For Linux:
+You can use a text editor like Gedit or Nano. For example, to open Gedit, you can run the command in the terminal:
+```bash
+gedit
+```
+
+Let me know if you need help with anything else!
+2025-09-30 18:00:10,466 - INFO - User: open notepad
+2025-09-30 18:00:13,817 - INFO - GPT: I can't directly open applications for you, but I can guide you through the process of opening Notepad on your computer. 
+
+If you're using Windows, you can do the following:
+
+1. **Press the Windows key** on your keyboard, or click on the **Start menu**.
+2. Begin typing "Notepad."
+3. Click on the Notepad application when it appears in the search results.
+
+Alternatively, you can press `Windows + R` to open the Run dialog, type `notepad`, and press Enter.
+
+If you're using a different operating system, let me know, and I can help with that as well!
+2025-09-30 18:13:34,760 - INFO - User: start notepad
+2025-09-30 18:13:39,550 - INFO - GPT: I'm unable to start applications directly, including Notepad, since I'm a text-based AI and don't have access to your system. However, I can guide you on how to open Notepad:
+
+1. **Windows**:
+   - Press `Windows + R` to open the Run dialog.
+   - Type `notepad` and press `Enter`.
+
+2. **Mac**:
+   - Open the Applications folder.
+   - Look for TextEdit, which is the Mac equivalent of Notepad.
+
+3. **Linux**:
+   - Open a terminal and type `gedit` or `nano`, depending on which text editor you prefer to use.
+
+If you need help with something specific in Notepad, feel free to ask!
+2025-09-30 18:15:48,001 - INFO - User: launch notepad
+2025-09-30 18:15:53,975 - INFO - GPT: I'm unable to launch applications like Notepad directly, but I can guide you on how to do it.
+
+If you're using Windows, you can launch Notepad by following these steps:
+
+1. Press `Windows + R` on your keyboard to open the Run dialog.
+2. Type `notepad` and press Enter.
+
+Alternatively, you can also find Notepad by searching for it in the Start Menu:
+
+1. Click on the Start button or press the Windows key.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad application from the search results.
+
+If you need help with something specific in Notepad, feel free to ask!
+2025-09-30 18:18:45,592 - INFO - User: launch notepad
+2025-09-30 18:18:48,904 - INFO - GPT: I can't directly launch applications like Notepad for you, but I can guide you on how to do it. 
+
+If you are using Windows, you can launch Notepad by following these steps:
+
+1. Press `Windows Key + R` to open the Run dialog.
+2. Type `notepad` and press `Enter`.
+
+Alternatively, you can search for Notepad by clicking on the Start menu and typing "Notepad" in the search bar. Then, click on the Notepad application from the search results.
+
+If you need help with anything specific in Notepad or have any questions, feel free to ask!
+2025-09-30 18:20:23,871 - INFO - User: launch notepad
+2025-09-30 18:20:28,167 - INFO - GPT: I am unable to launch applications directly, as I do not have the capability to interact with your device or its operating system. However, I can guide you on how to open Notepad.
+
+If you're using Windows, you can open Notepad by following these steps:
+
+1. Press the **Windows key** on your keyboard or click on the **Start menu**.
+2. Type **Notepad**.
+3. Click on the Notepad app from the search results.
+
+Alternatively, you can press **Windows + R** to open the Run dialog, type `notepad`, and then press **Enter**.
+
+If you're using macOS, Notepad isn't available, but you can use TextEdit. To open it:
+
+1. Open **Finder**.
+2. Go to **Applications**.
+3. Find and double-click on **TextEdit**.
+
+If you need help with anything specific in Notepad or TextEdit, let me know!
+2025-09-30 18:26:31,093 - INFO - User: launch notepad
+2025-09-30 18:26:36,480 - INFO - GPT: I can't directly launch applications on your computer, but I can guide you on how to open Notepad. Heres how you can do it based on your operating system:
+
+### For Windows:
+1. **Using the Run dialog:**
+   - Press `Windows + R` on your keyboard to open the Run dialog.
+   - Type `notepad` and press Enter.
+
+2. **Using the Start menu:**
+   - Click on the Start button (or press the Windows key).
+   - Type `Notepad` in the search bar.
+   - Click on the Notepad app from the search results.
+
+### For Mac:
+Notepad is not available on macOS, but you can use TextEdit, which is a similar text editor.
+1. Open Finder.
+2. Go to Applications.
+3. Locate and open TextEdit.
+
+### For Linux:
+You might be able to use editors like Gedit, Nano, or Vim depending on your desktop environment:
+- For Gedit, open a terminal and type `gedit`.
+- For Nano, open a terminal and type `nano`.
+
+Let me know if you need more assistance!
+2025-09-30 18:26:43,800 - INFO - User: open notepad
+2025-09-30 18:26:46,688 - INFO - GPT: I can't directly open applications like Notepad, but I can guide you on how to do it. If you are using Windows, you can open Notepad by following these steps:
+
+1. Press the **Windows key** on your keyboard or click on the **Start menu**.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad application from the search results to open it.
+
+If you need help with something specific in Notepad or if you have any other questions, feel free to ask!
+2025-09-30 18:27:05,062 - INFO - User: /run launch_app notepad
+2025-09-30 18:27:05,173 - INFO - GPT:  Launched notepad
+2025-09-30 18:27:45,945 - INFO - User: launch notepad
+2025-09-30 18:27:49,034 - INFO - GPT: I can't directly launch applications like Notepad, but I can guide you on how to do it.
+
+If you're using Windows, you can open Notepad by following these steps:
+
+1. Press the `Windows` key on your keyboard or click on the Start menu.
+2. Type "Notepad" in the search bar.
+3. Click on the Notepad application from the search results to open it.
+
+Alternatively, you can also press `Windows + R` to open the Run dialog, type "notepad", and press `Enter` to launch it.
+
+If you need help with something specific in Notepad, let me know!
+2025-09-30 18:29:34,564 - INFO - User: launch notepad
+2025-09-30 18:29:41,528 - INFO - GPT: I can't directly launch applications like Notepad because I'm a text-based AI. However, I can guide you on how to do it:
+
+1. **For Windows:**
+   - Press `Windows Key + R` to open the Run dialog.
+   - Type `notepad` and press Enter.
+
+2. **For MacOS (using TextEdit as an alternative):**
+   - Open Spotlight by pressing `Command + Space`.
+   - Type `TextEdit` and press Enter.
+
+Let me know if you need assistance with anything else!
+2025-09-30 18:33:23,526 - INFO - User: launch notepad
+2025-09-30 18:33:30,063 - INFO - GPT: I'm unable to launch applications directly since I'm just a text-based AI. However, I can guide you on how to open Notepad on your system. 
+
+If you're using Windows, you can open Notepad by following these steps:
+
+1. Press **Windows Key + R** to open the Run dialog.
+2. Type `notepad` and press **Enter**.
+
+Alternatively, you can also:
+- Search for "Notepad" in the Start menu and click on it.
+
+Let me know if you need help with anything else!
+2025-09-30 18:34:14,945 - INFO - User: launch notepad
+2025-09-30 18:34:19,940 - INFO - GPT: I'm unable to launch applications directly as I'm a text-based AI assistant. However, I can guide you on how to open Notepad:
+
+### If you're using Windows:
+1. Press the **Windows key** on your keyboard or click the **Start** button.
+2. Type **Notepad** in the search bar.
+3. Click on the **Notepad** app from the search results.
+
+### Alternatively, you can:
+1. Press **Windows + R** to open the Run dialog.
+2. Type `notepad` and press **Enter**.
+
+### If you're using Mac:
+Notepad is a Windows application, but you can use TextEdit on macOS:
+1. Open **Finder**.
+2. Go to **Applications**.
+3. Open **TextEdit**.
+
+Let me know if you need further assistance!
+2025-09-30 18:38:11,615 - INFO - User: launch notepad
+2025-09-30 18:38:11,625 - ERROR - GPT error: 'module' object is not callable
+2025-09-30 18:38:11,656 - INFO - GPT: Error: 'module' object is not callable
+2025-09-30 18:38:21,623 - INFO - User: start notepad
+2025-09-30 18:38:21,630 - ERROR - GPT error: 'module' object is not callable
+2025-09-30 18:38:21,658 - INFO - GPT: Error: 'module' object is not callable
+2025-09-30 18:40:31,656 - INFO - User: launch notepad
+2025-09-30 18:40:31,762 - INFO - GPT:  Launched notepad
+2025-09-30 18:40:39,742 - INFO - User: start notepad
+2025-09-30 18:40:39,809 - INFO - GPT:  Launched notepad
+2025-09-30 18:40:46,015 - INFO - User: open notepad
+2025-09-30 18:40:46,102 - INFO - GPT:  Launched notepad
+2025-09-30 18:40:53,085 - INFO - User: open chrome
+2025-09-30 18:40:53,157 - INFO - GPT:  Launched chrome
+2025-09-30 18:54:19,619 - INFO - User: /run launch_app chrome
+2025-09-30 18:54:19,668 - INFO - GPT:  Launched chrome
+2025-09-30 19:04:04,722 - INFO - User: what time is it?
+2025-09-30 19:04:04,755 - INFO - GPT: 2025-09-30 19:04:04
+2025-09-30 19:04:10,150 - INFO - User: go to chrome
+2025-09-30 19:04:12,759 - INFO - GPT: I'm unable to access external applications or browse the internet, including Chrome. However, I can help answer questions or provide information that you might need! Let me know how I can assist you.
+2025-09-30 19:04:41,945 - INFO - User: open facebook.com
+2025-09-30 19:04:42,033 - INFO - GPT:  Launched facebook.com
+2025-09-30 19:05:11,112 - INFO - User: go to facebook.com
+2025-09-30 19:05:11,265 - INFO - GPT:  Opened URL: https://facebook.com
+2025-09-30 19:21:28,644 - INFO - User: find graph.jpg
+2025-09-30 19:21:28,712 - INFO - GPT:  No files found for 'graph.jpg'.
+2025-09-30 19:21:55,163 - INFO - User: find graph.jpg
+2025-09-30 19:21:55,207 - INFO - GPT:  No files found for 'graph.jpg'.
+2025-09-30 19:22:03,004 - INFO - User: find graph
+2025-09-30 19:22:03,046 - INFO - GPT:  No files found for 'graph'.
+2025-09-30 19:22:20,643 - INFO - User: find cm
+2025-09-30 19:22:20,688 - INFO - GPT:  No files found for 'cm'.
+2025-09-30 19:22:30,533 - INFO - User: find cm.png
+2025-09-30 19:22:30,585 - INFO - GPT:  No files found for 'cm.png'.
+2025-09-30 19:22:39,284 - INFO - User: find download
+2025-09-30 19:22:39,333 - INFO - GPT:  No files found for 'download'.
+2025-09-30 19:27:50,227 - INFO - User: what time is it?
+2025-09-30 19:27:50,300 - INFO - GPT: 2025-09-30 19:27:50
+2025-09-30 19:27:56,510 - INFO - User: open chrome
+2025-09-30 19:27:56,623 - INFO - GPT:  Launched chrome
+2025-09-30 19:28:03,757 - INFO - User: launch chrome
+2025-09-30 19:28:03,831 - INFO - GPT:  Launched chrome
+2025-09-30 19:28:56,808 - INFO - User: open website trainrexofficial.com
+2025-09-30 19:28:56,901 - INFO - GPT:  Launched website trainrexofficial.com
+2025-09-30 19:29:17,008 - INFO - User: open website facebook.com
+2025-09-30 19:29:17,079 - INFO - GPT:  Launched website facebook.com
+2025-09-30 19:29:27,687 - INFO - User: go to facebook.com
+2025-09-30 19:29:27,902 - INFO - GPT:  Opened URL: https://facebook.com
+2025-09-30 19:30:00,907 - INFO - User: go to trainrexofficial.com
+2025-09-30 19:30:01,048 - INFO - GPT:  Opened URL: https://trainrexofficial.com
+2025-09-30 19:34:05,544 - INFO - User: open facebook.com
+2025-09-30 19:34:05,628 - INFO - GPT:  Launched facebook.com
+2025-09-30 19:34:18,542 - INFO - User: open website facebook.com
+2025-09-30 19:34:18,601 - INFO - GPT:  Launched website facebook.com
+2025-09-30 19:36:45,815 - INFO - User: open website facebook.com
+2025-09-30 19:36:45,907 - INFO - GPT:  Launched website facebook.com
+2025-09-30 19:51:22,466 - INFO - User: open website facebook.com
+2025-09-30 19:51:22,698 - INFO - GPT:  Opened URL: https://facebook.com
+2025-09-30 19:51:31,206 - INFO - User: open chrome
+2025-09-30 19:51:31,284 - INFO - GPT:  Launched chrome
+2025-09-30 19:58:58,086 - INFO - User: open website trainrexofficial.com
+2025-09-30 19:58:58,305 - INFO - GPT:  Opened URL: https://trainrexofficial.com
+2025-09-30 19:59:25,042 - INFO - User: open website train rex
+2025-09-30 19:59:25,167 - INFO - GPT:  Opened URL: https://train rex
+2025-10-01 23:47:55,939 - INFO - User: /run time
+2025-10-01 23:47:55,967 - ERROR - GPT error: get_time() takes 0 positional arguments but 1 was given
+2025-10-01 23:47:56,002 - INFO - GPT: Error: get_time() takes 0 positional arguments but 1 was given
+2025-10-01 23:49:36,442 - INFO - User: /run time
+2025-10-01 23:49:36,470 - INFO - GPT: 2025-10-01 23:49:36
+2025-10-01 23:50:07,528 - INFO - User: go to facebook.com
+2025-10-01 23:50:07,764 - INFO - GPT:  Opened URL: https://facebook.com
+2025-10-01 23:50:26,486 - INFO - User: open website facebook.com
+2025-10-01 23:50:26,568 - INFO - GPT:  Opened URL: https://facebook.com
+2025-10-01 23:53:28,358 - INFO - User: launch microsoft edge
+2025-10-01 23:53:28,463 - INFO - GPT:  Launched microsoft edge
+2025-10-01 23:53:45,169 - INFO - User: launch whatsapp
+2025-10-01 23:53:45,236 - INFO - GPT:  Launched whatsapp
+2025-10-01 23:54:12,928 - INFO - User: launch chrome
+2025-10-01 23:54:13,000 - INFO - GPT:  Launched chrome
+2025-10-01 23:54:41,120 - INFO - User: launch settings
+2025-10-01 23:54:41,199 - INFO - GPT:  Launched settings
+2025-10-01 23:54:50,988 - INFO - User: launch outlook
+2025-10-01 23:54:51,062 - INFO - GPT:  Launched outlook
+2025-10-01 23:55:26,987 - INFO - User: launch microsoft store
+2025-10-01 23:55:27,067 - INFO - GPT:  Launched microsoft store
+2025-10-01 23:55:59,249 - INFO - User: launch copilot
+2025-10-01 23:55:59,331 - INFO - GPT:  Launched copilot
+2025-10-01 23:56:28,779 - INFO - User: launch edge
+2025-10-01 23:56:28,862 - INFO - GPT:  Launched edge
+2025-10-01 23:56:46,148 - INFO - User: launch Settings
+2025-10-01 23:56:46,239 - INFO - GPT:  Launched Settings
+2025-10-02 00:01:47,240 - INFO - User: launch ms-settings
+2025-10-02 00:01:47,341 - INFO - GPT:  Launched ms-settings

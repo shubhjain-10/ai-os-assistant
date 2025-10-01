@@ -6,18 +6,91 @@ import os
 import subprocess
 from datetime import datetime
 import webbrowser
+import re
 
 # Add parent src folder to sys.path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from memory.db import remember_fact, recall_fact, recall_all
 
 from core.llm import ask_llm
-from actions import time, open_url, launch_app, find_file
+#from actions import time, open_url, find_file
+from actions.launch_app import launch_app
+from actions.open_url import open_url
+from actions.find_file import find_file
+from actions.time import get_time
+
+def parse_intent(message: str):
+
+    """
+    Parse user message and detect intent + argument.
+    Returns (action, argument) or (None, None) if unknown.
+    """
+    msg = message.lower()
+
+
+    # --- open_url first ---
+    # Match if message contains a dot (e.g., facebook.com) or starts with http
+    url_match = re.search(r"(https?://\S+|\S+\.\S+)", message)
+    if msg.startswith("open website") or msg.startswith("go to") or url_match:
+        url = message
+        # Extract the URL part
+        if msg.startswith("open website"):
+            url = message[len("open website"):].strip()
+        elif msg.startswith("go to"):
+            url = message[len("go to"):].strip()
+        elif url_match:
+            url = url_match.group(0)
+
+        # Add scheme if missing
+        if not re.match(r"^https?://", url):
+            url = "https://" + url
+        return "open_url", url
+
+
+
+    # --- launch_app ---
+    launch_patterns = ["launch ", "open ", "start "]
+    for pat in launch_patterns:
+        if msg.startswith(pat):
+            app_name = message[len(pat):].strip()
+            return "launch_app", app_name
+
+
+    # # --- open_url ---
+    # url_patterns = ["", "go to "]
+    # print("website1")
+    # for pat in url_patterns:
+    #     print("website2")
+    #     if msg.startswith(pat) and ("http" in message or "." in message):
+    #         url = message[len(pat):].strip()
+    #         print("website3")
+    #         if "." in url or not url.startswith("http"):
+    #             if not url.startswith("http"):
+    #                 url = "https://" + url
+    #         return "open_url", url
+
+    # --- find_file ---
+    find_patterns = ["find ", "search "]
+    for pat in find_patterns:
+        if msg.startswith(pat):
+            file_name = message[len(pat):].strip()
+            return "find_file", file_name
+
+    # --- time ---
+    time_patterns = ["what time", "current time", "tell me the time"]
+    if any(p in msg for p in time_patterns):
+        return "time", None
+
+    return None, None
+
+
 
 
 # /run time today -> get current time
 def handle_run(command: str) -> str:
     """Execute a shell command and return its output."""
+
+    aaction, arg = parse_intent(command)
     parts = command.strip().split(maxsplit=2) # time today -> ["time", "today"]
 
     if not parts:
@@ -39,38 +112,23 @@ def handle_run(command: str) -> str:
         from actions.time import get_time
         return get_time()
 
-    elif cmd == "open_url123" and len(parts) == 2:
+    elif cmd == "open_url" and len(parts) == 2:
         from actions.open_url import open_url
-        return open_url(parts[1])
+        return open_url(arg)
 
     elif cmd == "launch_app" and len(parts) == 2:
         from actions.launch_app import launch_app
-        return launch_app(parts[1])
+        return launch_app(arg)
 
     elif cmd == "find_file" and len(parts) == 2:
         from actions.find_file import find_file
-        return find_file(parts[1])
+        return find_file(arg)
 
     else:
         return f"⚠️ Unknown command: {command}"
+    
 
 
-
-
-    # try:
-    #     # If it's a known GUI app, launch with Popen
-    #     gui_apps = ["notepad", "calc", "mspaint"]
-    #     if command.split()[0] in gui_apps:
-    #         subprocess.Popen(command, shell=True)
-    #         return f"✅ Launched app: {command}"
-        
-    #     # Otherwise treat as shell command
-    #     result = subprocess.check_output(command, shell=True, stderr=subprocess.STDOUT, text=True, timeout=5)
-    #     return f"✅ Command output:\n{result.strip()}"
-    # except subprocess.CalledProcessError as e:
-    #     return f"❌ Command failed:\n{e.output.strip()}"
-    # except Exception as e:
-    #     return f"⚠️ Error: {str(e)}"
 
 def handle_calc(expr: str) -> str:
     """Safely evaluate a math expression."""
@@ -87,6 +145,19 @@ def route_message(user_msg: str, system_prompt: str) -> str:
     - If starts with /calc → evaluate math
     - Else                → forward to LLM
     """
+    action, arg = parse_intent(user_msg)
+    if action:
+        if action == "launch_app":
+            return launch_app(arg)
+        elif action == "open_url":
+            return open_url(arg)
+        elif action == "find_file":
+            return find_file(arg)
+        elif action == "time":
+            return get_time()
+        else:
+            return f"⚠️ Unknown action: {action}"
+
 
     if user_msg.startswith("/run"):
         command = user_msg[len("/run"):].strip()
@@ -94,51 +165,6 @@ def route_message(user_msg: str, system_prompt: str) -> str:
             return "⚠️ Please provide a command after /run."
         return handle_run(command)
 
-    
-        # parts = command.split(maxsplit=1)
-        # cmd = parts[0].lower()
-        # arg = parts[1] if len(parts) > 1 else None
-
-        # # Time
-        # if cmd == "time":
-        #     from actions.time import get_time
-        #     return get_time()
-
-        # # Open URL
-        # elif cmd == "open_url" and arg:
-        #     from actions.open_url import open_url
-        #     return open_url(arg)
-
-        # # Launch app
-        # elif cmd == "launch_app" and arg:
-        #     from actions.launch_app import launch_app
-        #     return launch_app(arg)
-
-        # # Find file
-        # elif cmd == "find_file" and arg:
-        #     from actions.find_file import find_file
-        #     return find_file(arg)
-
-        # # Memory commands
-        # elif cmd == "remember" and arg:
-        #     key_value = arg.split(maxsplit=1)
-        #     if len(key_value) < 2:
-        #         return "⚠️ Usage: /run remember <key> <value>"
-        #     key, value = key_value
-        #     return remember(key, value)
-
-        # elif cmd == "recall" and arg:
-        #     if arg.lower() == "all":
-        #         rows = recall_all()
-        #         if rows:
-        #             return "\n".join([f"{r[0]}: {r[1]} ({r[2]})" for r in rows])
-        #         else:
-        #             return "⚠️ No memories stored."
-        #     else:
-        #         return recall(arg)
-
-        # else:
-        #     return f"⚠️ Unknown command: {command}" 
 
     elif user_msg.startswith("/calc"):
         expr = user_msg[len("/calc"):].strip()
@@ -149,4 +175,4 @@ def route_message(user_msg: str, system_prompt: str) -> str:
     
 
     else:
-        return ask_llm(system_prompt, user_msg)
+        return ask_llm(system_prompt, user_msg) 
