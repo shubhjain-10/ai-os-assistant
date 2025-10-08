@@ -72,7 +72,9 @@ def parse_intent(message: str):
     # --- find_file ---
     find_patterns = ["find ", "search "]
     for pat in find_patterns:
+    
         if msg.startswith(pat):
+         
             file_name = message[len(pat):].strip()
             return "find_file", file_name
 
@@ -90,7 +92,7 @@ def parse_intent(message: str):
 def handle_run(command: str) -> str:
     """Execute a shell command and return its output."""
 
-    aaction, arg = parse_intent(command)
+    action, arg = parse_intent(command)
     parts = command.strip().split(maxsplit=2) # time today -> ["time", "today"]
 
     if not parts:
@@ -120,8 +122,9 @@ def handle_run(command: str) -> str:
         from actions.launch_app import launch_app
         return launch_app(arg)
 
-    elif cmd == "find_file" and len(parts) == 2:
+    elif cmd == "find_file" and arg:
         from actions.find_file import find_file
+      
         return find_file(arg)
 
     else:
@@ -138,7 +141,7 @@ def handle_calc(expr: str) -> str:
     except Exception as e:
         return f"⚠️ Calculation error: {e}"
 
-def route_message(user_msg: str, system_prompt: str) -> str:
+def route_message(user_msg: str, system_prompt: str, root_window=None) -> str:
     """
     Route the message:
     - If starts with /run  → run command
@@ -152,7 +155,8 @@ def route_message(user_msg: str, system_prompt: str) -> str:
         elif action == "open_url":
             return open_url(arg)
         elif action == "find_file":
-            return find_file(arg)
+ 
+            return find_file(arg, root_window=root_window)
         elif action == "time":
             return get_time()
         else:

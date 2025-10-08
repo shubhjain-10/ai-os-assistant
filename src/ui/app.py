@@ -338,7 +338,7 @@ class ChatbotUI:
                 self.update_status("orange")
 
                 # Call LLM
-                reply = route_message(user_msg, system_prompt)
+                reply = route_message(user_msg, system_prompt, self.root)
 
                 # LLM succeeded
                 self.update_status("green")
@@ -422,18 +422,151 @@ class ChatbotUI:
         #     self.save_transcript("assistant", f"Failed to launch {app_name}: {e}")
 
 
+    # def prompt_find_file(self):
+
+
+    #     query = simpledialog.askstring("Find File", "Enter filename or keyword:")
+    #     if not query:
+    #         return
+
+    #     matches = []
+    #     query_lower = query.lower()
+
+    #     # --- 1. User files ---
+    #     user_roots = [
+    #         os.path.expanduser("~/Documents"),
+    #         os.path.expanduser("~/Desktop"),
+    #         os.path.expanduser("~/Downloads"),
+    #     ]
+
+    #     for root in user_roots:
+    #         for dirpath, _, filenames in os.walk(root):
+    #             for file in filenames:
+    #                 if query_lower in file.lower():
+    #                     matches.append(os.path.join(dirpath, file))
+    #                     if len(matches) >= 5:
+    #                         break
+    #             if len(matches) >= 5:
+    #                 break
+    #         if len(matches) >= 5:
+    #             break
+
+    #     # --- 2. Applications (.exe) ---
+    #     if not matches:  # only search apps if no user file found
+    #         app_roots = [
+    #             r"C:\Program Files",
+    #             r"C:\Program Files (x86)",
+    #             r"C:\Windows\System32",
+    #         ]
+    #         for root in app_roots:
+    #             for dirpath, _, filenames in os.walk(root):
+    #                 for file in filenames:
+    #                     if query_lower in file.lower() and file.endswith(".exe"):
+    #                         matches.append(os.path.join(dirpath, file))
+    #                         if len(matches) >= 5:
+    #                             break
+    #                 if len(matches) >= 5:
+    #                     break
+    #             if len(matches) >= 5:
+    #                 break
+
+    #     # --- Output ---
+    #     if matches:
+    #         reply = "📂 Found files:\n" + "\n".join(matches[:5])
+    #     else:
+    #         reply = f"❌ No files found for '{query}'."
+
+    #     self.display_message("🤖", reply)
+
+
     def prompt_find_file(self):
         query = simpledialog.askstring("Find File", "Enter filename or keyword:")
-        if query:
-            search_roots = ["C:/Users", "D:/", os.getcwd()]  # 👈 customize your local search roots
-            matches = []
-            for root in search_roots:
-                matches.extend(glob.glob(os.path.join(root, f"**/*{query}*"), recursive=True))
+        if not query:
+            return
 
-            if matches:
-                reply = "📂 Found files:\n" + "\n".join(matches[:5])  # show top 5
-            else:
-                reply = "❌ No files found."
+        matches = []
+        query_lower = query.lower()
+
+        # --- 1. User files ---
+        user_roots = [
+            os.path.expanduser("~/Documents"),
+            os.path.expanduser("~/Desktop"),
+            os.path.expanduser("~/Downloads"),
+            os.path.expandvars(r"%UserProfile%\OneDrive\Desktop"),
+        ]
+        for root in user_roots:
+            
+            for dirpath, _, filenames in os.walk(root):
+                for file in filenames:
+                    if query_lower in file.lower():
+                        
+                        matches.append(os.path.join(dirpath, file))
+
+        # --- 2. Applications (.exe) ---
+        app_roots = [
+            r"C:\Program Files",
+            r"C:\Program Files (x86)",
+            r"C:\Windows\System32",
+        ]
+        for root in app_roots:
+           
+            for dirpath, _, filenames in os.walk(root):
+                for file in filenames:
+                    if query_lower in file.lower() and file.endswith(".exe"):
+                        
+                        matches.append(os.path.join(dirpath, file))
+
+        # --- 3. Display all matches in a temporary popup ---
+        if matches:
+            reply = "📂 Here are the files found:"
+            self.display_message("🤖", reply)
+             
+            # Display in temporary clickable window
+            top = tk.Toplevel(self.root)
+            top.title(f"Search results for '{query}'")
+            top.geometry("600x400")
+
+            scrollbar = tk.Scrollbar(top)
+            scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+            listbox = tk.Listbox(top, width=100, yscrollcommand=scrollbar.set)
+            listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+            scrollbar.config(command=listbox.yview)
+
+            for f in matches:
+                listbox.insert(tk.END, f)
+
+            def open_file(event):
+                selection = listbox.curselection()
+                if selection:
+                    file_path = listbox.get(selection[0])
+                    try:
+                        webbrowser.open(file_path)  # opens with default app
+                    except Exception as e:
+                        self.display_message("🤖", f"⚠️ Cannot open {file_path}: {e}")
+
+            listbox.bind("<Double-Button-1>", open_file)
+
+        else:
+            reply = f"❌ No files found for '{query}'."
+            self.display_message("🤖", reply)
+
+
+
+
+
+
+        # query = simpledialog.askstring("Find File", "Enter filename or keyword:")
+        # if query:
+        #     search_roots = ["C:/Users", "D:/", os.getcwd()]  # 👈 customize your local search roots
+        #     matches = []
+        #     for root in search_roots:
+        #         matches.extend(glob.glob(os.path.join(root, f"**/*{query}*"), recursive=True))
+
+        #     if matches:
+        #         reply = "📂 Found files:\n" + "\n".join(matches[:5])  # show top 5
+        #     else:
+        #         reply = "❌ No files found."
 
 
 
@@ -444,8 +577,8 @@ class ChatbotUI:
         #     else:
         #         reply = "No files found."
             
-            self.display_message("🤖", reply)
-            self.save_transcript("assistant", reply)
+            # self.display_message("🤖", reply)
+            # self.save_transcript("assistant", reply)
 
     #MEMORY
     def setup_memory_tab(self, notebook):

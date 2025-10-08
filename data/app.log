@@ -964,3 +964,281 @@ Let me know if you need further assistance!
 2025-10-01 23:56:46,239 - INFO - GPT:  Launched Settings
 2025-10-02 00:01:47,240 - INFO - User: launch ms-settings
 2025-10-02 00:01:47,341 - INFO - GPT:  Launched ms-settings
+2025-10-02 00:11:33,942 - INFO - User: launch microsoft-edge:
+2025-10-02 00:11:34,266 - INFO - GPT:  Launched microsoft-edge:
+2025-10-02 00:11:48,230 - INFO - User: launch microsoft-edge
+2025-10-02 00:11:50,795 - INFO - GPT:  Launched microsoft-edge
+2025-10-02 00:12:01,631 - INFO - User: launch whatsapp
+2025-10-02 00:12:04,059 - INFO - GPT:  Launched whatsapp
+2025-10-02 00:12:23,760 - INFO - User: launch ms-windows-store:
+2025-10-02 00:12:24,864 - INFO - GPT:  Launched ms-windows-store:
+2025-10-02 00:12:42,167 - INFO - User: launch outlook
+2025-10-02 00:12:42,414 - INFO - GPT:  Launched outlook
+2025-10-02 00:14:03,231 - INFO - User: launch whatsapp:
+2025-10-02 00:14:03,672 - INFO - GPT:  Launched whatsapp:
+2025-10-02 00:16:22,856 - INFO - User: launch ms-settings:
+2025-10-02 00:16:24,398 - INFO - GPT:  Launched ms-settings:
+2025-10-02 00:35:54,760 - INFO - User: launch whatsapp
+2025-10-02 00:35:55,899 - INFO - GPT:  Launched whatsapp (found exe)
+2025-10-02 00:41:28,700 - INFO - User: launch whatsapp
+2025-10-02 00:41:34,571 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 00:43:04,408 - INFO - User: launch whatsapp
+2025-10-02 00:43:08,312 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 00:43:30,418 - INFO - User: launch whatsapp
+2025-10-02 00:43:34,110 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 00:44:14,758 - INFO - User: launch whatsapp
+2025-10-02 00:44:18,159 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 00:50:13,398 - INFO - User: launch settings
+2025-10-02 00:50:17,534 - INFO - GPT:  Launched settings (ms-protocol)
+2025-10-02 00:52:25,137 - INFO - User: launch git bash
+2025-10-02 00:52:28,562 - INFO - GPT:  Launched git bash (ms-protocol)
+2025-10-02 00:54:02,888 - INFO - User: launch whatsapp
+2025-10-02 00:54:03,445 - INFO - GPT:  Launched whatsapp (protocol)
+2025-10-02 00:54:25,007 - INFO - User: launch settings
+2025-10-02 00:54:25,322 - INFO - GPT:  Launched settings (protocol)
+2025-10-02 01:00:50,750 - INFO - User: open whatsapp
+2025-10-02 01:01:00,554 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 01:01:21,450 - INFO - User: open settings
+2025-10-02 01:01:30,483 - INFO - GPT:  Launched settings (ms-protocol)
+2025-10-02 01:01:46,488 - INFO - User: open git bash
+2025-10-02 01:01:55,058 - INFO - GPT:  Launched git bash (ms-protocol)
+2025-10-02 01:02:17,609 - INFO - User: open microsoft teams
+2025-10-02 01:02:25,578 - INFO - GPT:  Launched microsoft teams (ms-protocol)
+2025-10-02 01:08:31,962 - INFO - User: launch whatsapp
+2025-10-02 01:08:32,277 - INFO - GPT:  Launched whatsapp (ms-protocol)
+2025-10-02 01:29:10,927 - INFO - User: open whatsapp
+2025-10-02 01:29:11,581 - INFO - GPT:  Launched whatsapp (protocol)
+2025-10-02 01:29:25,394 - INFO - User: open git bash
+2025-10-02 01:29:25,776 - INFO - GPT:  Launched git bash (protocol)
+2025-10-02 01:29:44,416 - INFO - User: open microsoft teams
+2025-10-02 01:29:44,697 - INFO - GPT:  Launched microsoft teams (protocol)
+2025-10-02 01:29:58,113 - INFO - User: launch ms-teams
+2025-10-02 01:29:58,840 - INFO - GPT:  Launched ms-teams (protocol)
+2025-10-02 01:30:14,605 - INFO - User: launch abcd
+2025-10-02 01:30:15,105 - INFO - GPT:  Launched abcd (protocol)
+2025-10-02 01:30:37,689 - INFO - User: launch fsdfd2423
+2025-10-02 01:30:38,006 - INFO - GPT:  Launched fsdfd2423 (protocol)
+2025-10-02 01:31:00,332 - INFO - User: launch chrome
+2025-10-02 01:31:00,618 - INFO - GPT:  Launched chrome (protocol)
+2025-10-02 01:31:07,597 - INFO - User: launch notepad
+2025-10-02 01:31:07,680 - INFO - GPT:  Launched notepad (exe from PATH)
+2025-10-02 01:45:04,597 - INFO - User: launch whatsapp
+2025-10-02 01:45:12,929 - INFO - GPT:  Launched whatsapp (ms-protocol, best-effort)
+2025-10-02 01:45:32,166 - INFO - User: launch settings
+2025-10-02 01:45:34,909 - INFO - GPT:  Launched settings (found exe)
+2025-10-02 01:45:49,053 - INFO - User: launch notepad
+2025-10-02 01:45:49,100 - INFO - GPT:  Launched notepad (exe from PATH)
+2025-10-02 01:46:02,425 - INFO - User: launch chrome
+2025-10-02 01:46:02,850 - INFO - GPT:  Launched chrome (found exe)
+2025-10-02 01:46:11,105 - INFO - User: launch settings
+2025-10-02 01:46:13,606 - INFO - GPT:  Launched settings (found exe)
+2025-10-02 01:54:33,751 - INFO - User: launch whatsapp
+2025-10-02 01:54:34,571 - INFO - GPT:  Launched whatsapp (found exe)
+2025-10-02 01:55:20,759 - INFO - User: launch settings
+2025-10-02 01:55:22,724 - INFO - GPT:  Launched settings (found exe)
+2025-10-02 01:55:33,900 - INFO - User: launch abcdeee
+2025-10-02 01:55:43,955 - INFO - GPT:  Could not launch abcdeee. App not found or invalid name.
+2025-10-02 01:58:09,553 - INFO - User: launch whatsapp
+2025-10-02 01:58:10,474 - INFO - GPT:  Launched whatsapp (found exe)
+2025-10-02 01:58:17,830 - INFO - User: launch settings
+2025-10-02 01:58:19,617 - INFO - GPT:  Launched settings (found exe)
+2025-10-02 01:59:18,871 - INFO - User: launch whatsapp:
+2025-10-02 01:59:18,965 - INFO - GPT:  Launched whatsapp:
+2025-10-02 01:59:29,721 - INFO - User: launch ms-settings:
+2025-10-02 01:59:29,809 - INFO - GPT:  Launched ms-settings:
+2025-10-02 01:59:36,893 - INFO - User: launch chrome
+2025-10-02 01:59:36,957 - INFO - GPT:  Launched chrome
+2025-10-03 13:25:01,851 - INFO - User: open whatsapp
+2025-10-03 13:25:02,830 - INFO - GPT:  Launched whatsapp (dictionary)
+2025-10-03 13:25:08,413 - INFO - User: open settings
+2025-10-03 13:25:08,921 - INFO - GPT:  Launched settings (dictionary)
+2025-10-03 13:25:19,405 - INFO - User: launch copilot
+2025-10-03 13:25:19,685 - INFO - GPT:  Launched copilot (dictionary)
+2025-10-03 13:25:28,814 - INFO - User: launch absdeeee
+2025-10-03 13:25:36,526 - INFO - GPT:  Could not launch absdeeee. App not found or invalid name.
+2025-10-03 13:27:02,811 - INFO - User: open chrome
+2025-10-03 13:27:03,036 - INFO - GPT:  Launched chrome
+2025-10-03 13:27:16,233 - INFO - User: start copilot
+2025-10-03 13:27:16,445 - INFO - GPT:  Launched copilot
+2025-10-03 13:31:56,895 - INFO - User: search cm
+2025-10-03 13:31:56,982 - INFO - GPT:  No files found for 'cm'.
+2025-10-03 13:32:02,432 - INFO - User: search average cm
+2025-10-03 13:32:02,463 - INFO - GPT:  No files found for 'average cm'.
+2025-10-03 14:58:39,437 - INFO - User: cm
+2025-10-03 14:58:44,124 - INFO - GPT: It seems like you entered "cm," which typically refers to centimeters, a unit of length in the metric system. If you have a specific question or need information related to centimeters or any other topic, please let me know!
+2025-10-03 15:09:54,212 - INFO - User: find cm
+2025-10-03 15:09:54,277 - INFO - GPT:  No files found for 'cm'.
+2025-10-03 15:17:36,286 - INFO - User: find cm
+2025-10-03 15:17:36,340 - INFO - GPT:  No files found for 'cm'.
+2025-10-03 16:01:40,848 - INFO - User: find cm
+2025-10-03 16:01:45,562 - INFO - GPT:  Found files:
+C:\Program Files\Common Files\microsoft shared\ClickToRun\officesvcmgr.exe
+C:\Program Files\Git\git-cmd.exe
+C:\Program Files\Git\usr\bin\cmp.exe
+C:\Program Files\Git\usr\bin\gpgscm.exe
+C:\Program Files\Git\usr\bin\infocmp.exe
+C:\Program Files\Internet Explorer\iediagcmd.exe
+C:\Program Files\Microsoft Office\root\Office16\UcMapi.exe
+C:\Program Files\Microsoft Office\Updates\Download\PackageFiles\B1F3D514-EB8B-41B4-8662-A8F1F16E125E\root\Office16\UcMapi.exe
+C:\Program Files\Windows Defender\MpCmdRun.exe
+C:\Program Files\Windows Defender\MpDlpCmd.exe
+C:\Program Files\Windows Defender Advanced Threat Protection\SenseCM.exe
+C:\Program Files (x86)\Windows Defender\MpCmdRun.exe
+C:\Windows\System32\cmd.exe
+C:\Windows\System32\cmdkey.exe
+C:\Windows\System32\cmdl32.exe
+C:\Windows\System32\cmmon32.exe
+C:\Windows\System32\cmstp.exe
+C:\Windows\System32\dsregcmd.exe
+C:\Windows\System32\immersivetpmvscmgrsvr.exe
+C:\Windows\System32\NDKPerfCmd.exe
+C:\Windows\System32\rmttpmvscmgrsvr.exe
+C:\Windows\System32\tcmsetup.exe
+C:\Windows\System32\tpmvscmgr.exe
+C:\Windows\System32\tpmvscmgrsvr.exe
+C:\Windows\System32\VaultCmd.exe
+C:\Windows\System32\wiaacmgr.exe
+C:\Windows\System32\WpcMon.exe
+2025-10-03 16:09:56,277 - INFO - User: find cm
+2025-10-03 16:10:01,002 - INFO - GPT:  Found 27 file(s) for 'cm'. See the popup window.
+2025-10-03 16:14:35,158 - INFO - User: find cm
+2025-10-03 16:14:39,585 - INFO - GPT: 
+2025-10-04 21:07:20,645 - INFO - User: find cm
+2025-10-04 21:07:31,063 - INFO - GPT: 
+2025-10-04 21:13:41,121 - INFO - User: search food_101_project
+2025-10-04 21:13:41,572 - INFO - GPT: 
+2025-10-04 21:35:56,966 - INFO - User: find cm
+2025-10-04 21:36:05,186 - INFO - GPT: 
+2025-10-05 01:20:37,090 - INFO - User: search cm
+2025-10-05 01:20:46,654 - INFO - GPT: 
+2025-10-06 13:42:13,889 - INFO - User: find cm
+2025-10-06 13:42:20,054 - INFO - GPT: 
+2025-10-06 13:43:50,143 - INFO - User: find cm
+2025-10-06 13:43:53,765 - INFO - GPT: 
+2025-10-06 13:44:13,751 - INFO - User: find cm
+2025-10-06 13:44:18,217 - INFO - GPT: 
+2025-10-06 13:44:39,540 - INFO - User: find 227
+2025-10-06 13:44:41,382 - INFO - GPT: 
+2025-10-06 13:44:53,333 - INFO - User: find .jpg
+2025-10-06 13:44:57,049 - INFO - GPT: 
+2025-10-07 01:19:54,076 - INFO - User: find cm
+2025-10-07 01:20:01,615 - INFO - GPT:  Found files:
+C:\Program Files\Common Files\microsoft shared\ClickToRun\officesvcmgr.exe
+C:\Program Files\Git\git-cmd.exe
+C:\Program Files\Git\usr\bin\cmp.exe
+C:\Program Files\Git\usr\bin\gpgscm.exe
+C:\Program Files\Git\usr\bin\infocmp.exe
+C:\Program Files\Internet Explorer\iediagcmd.exe
+C:\Program Files\Microsoft Office\root\Office16\UcMapi.exe
+C:\Program Files\Windows Defender\MpCmdRun.exe
+C:\Program Files\Windows Defender\MpDlpCmd.exe
+C:\Program Files\Windows Defender Advanced Threat Protection\SenseCM.exe
+C:\Program Files (x86)\Windows Defender\MpCmdRun.exe
+C:\Windows\System32\cmd.exe
+C:\Windows\System32\cmdkey.exe
+C:\Windows\System32\cmdl32.exe
+C:\Windows\System32\cmmon32.exe
+C:\Windows\System32\cmstp.exe
+C:\Windows\System32\dsregcmd.exe
+C:\Windows\System32\immersivetpmvscmgrsvr.exe
+C:\Windows\System32\NDKPerfCmd.exe
+C:\Windows\System32\rmttpmvscmgrsvr.exe
+C:\Windows\System32\tcmsetup.exe
+C:\Windows\System32\tpmvscmgr.exe
+C:\Windows\System32\tpmvscmgrsvr.exe
+C:\Windows\System32\VaultCmd.exe
+C:\Windows\System32\wiaacmgr.exe
+C:\Windows\System32\WpcMon.exe
+2025-10-07 01:20:47,357 - INFO - User: find cm
+2025-10-07 01:20:51,720 - INFO - GPT: 
+2025-10-07 01:37:39,572 - INFO - User: find cm
+2025-10-07 01:37:43,355 - INFO - GPT:  Found files:
+C:\Program Files\Common Files\microsoft shared\ClickToRun\officesvcmgr.exe
+C:\Program Files\Git\git-cmd.exe
+C:\Program Files\Git\usr\bin\cmp.exe
+C:\Program Files\Git\usr\bin\gpgscm.exe
+C:\Program Files\Git\usr\bin\infocmp.exe
+C:\Program Files\Internet Explorer\iediagcmd.exe
+C:\Program Files\Microsoft Office\root\Office16\UcMapi.exe
+C:\Program Files\Windows Defender\MpCmdRun.exe
+C:\Program Files\Windows Defender\MpDlpCmd.exe
+C:\Program Files\Windows Defender Advanced Threat Protection\SenseCM.exe
+C:\Program Files (x86)\Windows Defender\MpCmdRun.exe
+C:\Windows\System32\cmd.exe
+C:\Windows\System32\cmdkey.exe
+C:\Windows\System32\cmdl32.exe
+C:\Windows\System32\cmmon32.exe
+C:\Windows\System32\cmstp.exe
+C:\Windows\System32\dsregcmd.exe
+C:\Windows\System32\immersivetpmvscmgrsvr.exe
+C:\Windows\System32\NDKPerfCmd.exe
+C:\Windows\System32\rmttpmvscmgrsvr.exe
+C:\Windows\System32\tcmsetup.exe
+C:\Windows\System32\tpmvscmgr.exe
+C:\Windows\System32\tpmvscmgrsvr.exe
+C:\Windows\System32\VaultCmd.exe
+C:\Windows\System32\wiaacmgr.exe
+C:\Windows\System32\WpcMon.exe
+2025-10-07 01:41:09,748 - INFO - User: find cm
+2025-10-07 01:41:13,548 - INFO - GPT:  Found files:
+C:\Program Files\Common Files\microsoft shared\ClickToRun\officesvcmgr.exe
+C:\Program Files\Git\git-cmd.exe
+C:\Program Files\Git\usr\bin\cmp.exe
+C:\Program Files\Git\usr\bin\gpgscm.exe
+C:\Program Files\Git\usr\bin\infocmp.exe
+C:\Program Files\Internet Explorer\iediagcmd.exe
+C:\Program Files\Microsoft Office\root\Office16\UcMapi.exe
+C:\Program Files\Windows Defender\MpCmdRun.exe
+C:\Program Files\Windows Defender\MpDlpCmd.exe
+C:\Program Files\Windows Defender Advanced Threat Protection\SenseCM.exe
+C:\Program Files (x86)\Windows Defender\MpCmdRun.exe
+C:\Windows\System32\cmd.exe
+C:\Windows\System32\cmdkey.exe
+C:\Windows\System32\cmdl32.exe
+C:\Windows\System32\cmmon32.exe
+C:\Windows\System32\cmstp.exe
+C:\Windows\System32\dsregcmd.exe
+C:\Windows\System32\immersivetpmvscmgrsvr.exe
+C:\Windows\System32\NDKPerfCmd.exe
+C:\Windows\System32\rmttpmvscmgrsvr.exe
+C:\Windows\System32\tcmsetup.exe
+C:\Windows\System32\tpmvscmgr.exe
+C:\Windows\System32\tpmvscmgrsvr.exe
+C:\Windows\System32\VaultCmd.exe
+C:\Windows\System32\wiaacmgr.exe
+C:\Windows\System32\WpcMon.exe
+2025-10-07 01:45:59,595 - INFO - User: find cm
+2025-10-07 01:46:03,597 - INFO - GPT:  Found 26 file(s) for 'cm'. See the popup window.
+2025-10-07 01:47:13,902 - INFO - User: find cm
+2025-10-07 01:47:14,624 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-07 01:49:06,026 - INFO - User: find cm
+2025-10-07 01:49:06,757 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-07 01:51:07,651 - INFO - User: find cm
+2025-10-07 01:51:11,670 - INFO - GPT:  Found 26 file(s) for 'cm'. See the popup window.
+2025-10-07 01:57:17,255 - INFO - User: find cm
+2025-10-07 01:57:18,019 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 13:49:24,725 - INFO - User: find cm
+2025-10-08 13:49:38,361 - INFO - GPT:  Found 26 file(s) for 'cm'. See the popup window.
+2025-10-08 13:51:27,465 - INFO - User: find cm
+2025-10-08 13:51:28,089 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 13:52:55,363 - INFO - User: find cm
+2025-10-08 13:52:55,837 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:05:46,630 - INFO - User: find food_101_project
+2025-10-08 14:05:47,215 - INFO - GPT:  Found 1 file(s) for 'food_101_project'. See the popup window.
+2025-10-08 14:10:28,927 - INFO - User: find cm
+2025-10-08 14:10:29,573 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:12:28,591 - INFO - User: find cm
+2025-10-08 14:12:29,232 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:13:30,581 - INFO - User: find cm
+2025-10-08 14:13:38,033 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:14:11,852 - INFO - User: find cm
+2025-10-08 14:14:12,534 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:19:40,454 - INFO - User: find cm
+2025-10-08 14:19:41,214 - INFO - GPT:  Found 6 file(s) for 'cm'. See the popup window.
+2025-10-08 14:22:48,045 - INFO - User: find cm
+2025-10-08 14:22:57,546 - INFO - GPT:  Found 110 file(s) for 'cm'. See the popup window.
+2025-10-08 14:24:25,205 - INFO - User: find cm
+2025-10-08 14:24:28,221 - INFO - GPT:  Found 32 file(s) for 'cm'. See the popup window.
+2025-10-08 14:26:19,735 - INFO - User: find cm
+2025-10-08 14:27:31,335 - INFO - User: find cm
+2025-10-08 14:27:33,976 - INFO - GPT:  Found 32 file(s) for 'cm'. See the popup window.
