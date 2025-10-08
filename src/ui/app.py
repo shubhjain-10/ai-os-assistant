@@ -22,6 +22,16 @@ import time
 import tkinter.ttk as ttk
 import customtkinter as ctk
 import os
+import sounddevice as sd
+from scipy.io.wavfile import write
+import whisper
+import tempfile
+from faster_whisper import WhisperModel
+
+import warnings
+warnings.filterwarnings("ignore", message="FP16 is not supported on CPU; using FP32 instead")
+
+
 from dotenv import load_dotenv
 
 load_dotenv()  # Load .env file if present
@@ -104,6 +114,7 @@ class ChatbotUI:
         self.root = root
         self.root.title("AI Chatbot")
 
+        self.whisper_model = WhisperModel("base")
 
         # ---------------- Transcript setup ----------------
         TRANSCRIPT_DIR = os.path.join(PROJECT_ROOT, "data", "transcripts")
@@ -380,7 +391,63 @@ class ChatbotUI:
 
     # 🔴 New Mic Button Function (Placeholder for now)
     def mic_input(self):
-        self.display_message("🤖", "🎤 Mic button pressed (voice input feature coming soon!)")
+        print(1)
+        self.display_message("🤖", "🎙️ Listening... Speak now (for 5 seconds)")
+        print("Listening...")
+        threading.Thread(target=self._record_and_transcribe, daemon=True).start()
+
+
+    def _record_and_transcribe(self):
+        try : 
+            default_input = sd.default.device[0]  # [input, output]
+    # Record audio from mic (5 seconds, 16kHz, mono)
+            duration = 5  # seconds
+            samplerate = 16000
+            audio = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1, dtype='int16', device=default_input)
+            sd.wait()  # Wait until recording finishes
+            print("Recording complete.")
+
+            # Save to temporary WAV file
+            audio_path = "temp_audio.wav"
+            print(2, audio_path)
+            write(audio_path, samplerate, audio)
+            print(3)
+            
+
+            # Load Whisper model (base = fast + good accuracy)
+            model = WhisperModel("base")
+            segments, info = self.whisper_model.transcribe(audio_path)
+            print(4)
+            text = " ".join([segment.text for segment in segments]).strip()
+            print(5, text)
+
+            # # Transcribe
+            # result = model.transcribe(audio_path)
+            # print(6, result["text"])
+            # text = result["text"].strip()
+
+            if text:
+                print("Transcription:", text)
+                self.display_message("🎤 You said", text)
+                self.user_input.delete(0, tk.END)
+                self.user_input.insert(0, text)
+            else:
+                print("No speech detected.")
+                self.display_message("🤖", "Didn't catch that — please try again.")
+
+        except Exception as e:
+            self.display_message("🤖", f"Mic error: {e}")
+        
+    def _update_after_transcribe(self, text):
+        if text:
+            self.display_message("🎤 You said", text)
+            self.user_input.delete(0, tk.END)
+            self.user_input.insert(0, text)
+        else:
+            self.display_message("🤖", "Didn't catch that — please try again.")
+
+        
+            
 
     # ---------------- Commands Functions ----------------
     def show_time(self):
