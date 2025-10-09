@@ -176,6 +176,9 @@ class ChatbotUI:
         # Button frame (Send + Mic together)
         btn_frame = tk.Frame(root)
         btn_frame.pack(padx=10, pady=5)
+        self.btn_frame = btn_frame
+
+        self._listening_animation_running = False
 
         # Send button
         send_btn = tk.Button(btn_frame, text="Send", command=self.send_message)
@@ -260,17 +263,7 @@ class ChatbotUI:
         self.chat_display.config(state='disabled')
         self.chat_display.see(tk.END)
 
-    # def insert_message(self, msg, sender="bot"):
-    #     self.chat_area.config(state="normal")
-    #     if sender == "user":
-    #         self.chat_area.insert(tk.END, f"You: {msg}\n", "user")
-    #     else:
-    #         self.chat_area.insert(tk.END, f"Bot: {msg}\n", "bot")
-    #     self.chat_area.config(state="disabled")
-    #     self.chat_area.see(tk.END)
 
-    #     self.chat_area.tag_config("user", foreground="blue")
-    #     self.chat_area.tag_config("bot", foreground="green")
 
     def save_transcript(self, role, content):
     #Append a message to the session transcript JSONL file.
@@ -386,15 +379,132 @@ class ChatbotUI:
         # Start LLM in a separate thread (prevents blocking GUI)
         threading.Thread(target=call_llm, daemon=True).     start()
 
+    def enter_recording_mode(self):
+        """Hide text input, send, mic, and log toggle; show recording indicator"""
+        try:
+            # Hide input, send, mic, and log toggle buttons
+            if hasattr(self, "user_input"):
+                self.user_input.pack_forget()
+            for widget in self.root.pack_slaves():
+                if isinstance(widget, tk.Frame):  # hides the button frame (send + mic)
+                    if any(isinstance(child, tk.Button) for child in widget.winfo_children()):
+                        widget.pack_forget()
+            if hasattr(self, "toggle_log_btn"):
+                self.toggle_log_btn.pack_forget()
+
+            # Show recording label
+            self.recording_label = tk.Label(
+                self.root,
+                text="🎙 Listening... Speak now!",
+                font=("Helvetica", 14, "bold"),
+                fg="red",
+                bg=BG_COLOR
+            )
+            self.recording_label.pack(pady=20)
+            self.root.update()
+        except Exception as e:
+            print(f"Error entering recording mode: {e}")
 
             
+    def exit_recording_mode(self):
+        """Restore text input, send, mic, and log toggle after recording"""
+        try:
+            # Remove recording label
+            if hasattr(self, "recording_label"):
+                self.recording_label.destroy()
+
+            # Restore input box
+            if hasattr(self, "user_input"):
+                self.user_input.pack(padx=10, pady=5, fill=tk.X)
+
+            # Restore button frame (Send + Mic)
+            btn_frame = None
+            for widget in self.root.pack_slaves():
+                if isinstance(widget, tk.Frame) and not widget.winfo_children()[0].winfo_class() == "Frame":
+                    btn_frame = widget
+                    break
+
+            if btn_frame:
+                btn_frame.pack(padx=10, pady=5)
+
+            # Restore toggle log button
+            if hasattr(self, "toggle_log_btn"):
+                self.toggle_log_btn.pack(pady=5)
+
+            self.root.update()
+        except Exception as e:
+            print(f"Error exiting recording mode: {e}")
+
+    def _animate_listening(self, step=0):
+        """Update listening label with animated dots"""
+        if not self._listening_animation_running:
+            return  # Stop animation
+        
+         # Stop if the label doesn't exist anymore
+        if not hasattr(self, "listening_label") or not self.listening_label.winfo_exists():
+            self._listening_animation_running = False
+            return
+        
+         # Wave effect using 3 dots: cycle through positions
+        wave_patterns = ["🎙 Listening   ", "🎙 Listening.  ", "🎙 Listening.. ", "🎙 Listening..."]
+        pattern = wave_patterns[step % len(wave_patterns)]
+        self.listening_label.config(text=pattern)
+        self.root.after(400, self._animate_listening, step + 1)  # update every 400ms
+
+        # dots = '.' * (dot_count % 4)  # 0..3 dots
+        # self.listening_label.config(text=f"🎙 Listening{dots}")
+        # dot_count += 1
+        # self.root.after(500, self._animate_listening, dot_count)  # Update every 500ms
+
+    def _end_listening_ui(self):
+        """Remove listening label and restore full UI"""
+        self._listening_animation_running = False  # Stop the animation
+        if hasattr(self, "listening_label") and self.listening_label.winfo_exists():
+            self.listening_label.destroy()
+        self.restore_ui_after_mic()
+
 
     # 🔴 New Mic Button Function (Placeholder for now)
     def mic_input(self):
 
         """Triggered when Mic button is pressed"""
-        self.display_message("🤖", "🎙️ Speak now for 5 seconds...")
+        self.user_input.pack_forget()
+        self.toggle_log_btn.pack_forget()
+        self.btn_frame.pack_forget()
+
+        # Show listening label
+        self.listening_label = tk.Label(
+            self.root,
+            text="🎙 Listening",
+            font=("Arial", 12, "bold"),
+            fg="green"
+    )
+        self.listening_label.pack(pady=10)
+
+        # Start animation
+        self._listening_animation_running = True
+        self._animate_listening(step=0)
+
+
+        # # Show listening label (temporary status)
+        # self.listening_label = tk.Label(self.root, text="🎙 Listening... Speak now!", font=("Arial", 12, "bold"), fg="green")
+        # self.listening_label.pack(pady=10)
+
+        # Start background recording
         threading.Thread(target=self._record_and_transcribe, daemon=True).start()
+
+    def restore_ui_after_mic(self):
+        """Show input, buttons, and logs again after mic recording"""
+        self.user_input.pack(padx=10, pady=5, fill=tk.X)
+        self.btn_frame.pack(padx=10, pady=5)
+        self.toggle_log_btn.pack(pady=5)
+    
+    # def _end_listening_ui(self):
+    #     self._listening_animation_running = False
+    #     # """Remove listening label and restore full UI"""
+    #     if hasattr(self, "listening_label") and self.listening_label.winfo_exists():
+    #         self.listening_label.destroy()
+    #     self.restore_ui_after_mic()
 
 
     def _record_and_transcribe(self):
@@ -421,9 +531,11 @@ class ChatbotUI:
             text = " ".join([seg.text for seg in segments]).strip()
 
             # Update GUI and automatically send to chatbot
-            self.root.after(0, self._send_transcribed_text, text)
+            self.root.after(0, self._end_listening_ui)
+            self.root.after(100, self._send_transcribed_text, text)
 
         except Exception as e:
+            self.root.after(0, self.exit_recording_mode)
             self.root.after(0, self.display_message, "🤖", f"Mic error: {e}")
 
 
@@ -431,7 +543,7 @@ class ChatbotUI:
     def _send_transcribed_text(self, text):
         if text:
             # Show what user said
-            self.display_message("🎤 You said", text)
+            #self.display_message("🎤 You said", text)
 
             # Insert into input box (optional, can be skipped)
             self.user_input.delete(0, tk.END)
@@ -474,70 +586,7 @@ class ChatbotUI:
         self.save_transcript("assistant", reply)
 
 
-        # try:
-        #     subprocess.Popen(app_name)
-        #     self.display_message("🤖", f"Launched app: {app_name}")
-        #     self.save_transcript("assistant", f"Launched app: {app_name}")
-        # except Exception as e:
-        #     self.display_message("🤖", f"Failed to launch {app_name}: {e}")
-        #     self.save_transcript("assistant", f"Failed to launch {app_name}: {e}")
-
-
-    # def prompt_find_file(self):
-
-
-    #     query = simpledialog.askstring("Find File", "Enter filename or keyword:")
-    #     if not query:
-    #         return
-
-    #     matches = []
-    #     query_lower = query.lower()
-
-    #     # --- 1. User files ---
-    #     user_roots = [
-    #         os.path.expanduser("~/Documents"),
-    #         os.path.expanduser("~/Desktop"),
-    #         os.path.expanduser("~/Downloads"),
-    #     ]
-
-    #     for root in user_roots:
-    #         for dirpath, _, filenames in os.walk(root):
-    #             for file in filenames:
-    #                 if query_lower in file.lower():
-    #                     matches.append(os.path.join(dirpath, file))
-    #                     if len(matches) >= 5:
-    #                         break
-    #             if len(matches) >= 5:
-    #                 break
-    #         if len(matches) >= 5:
-    #             break
-
-    #     # --- 2. Applications (.exe) ---
-    #     if not matches:  # only search apps if no user file found
-    #         app_roots = [
-    #             r"C:\Program Files",
-    #             r"C:\Program Files (x86)",
-    #             r"C:\Windows\System32",
-    #         ]
-    #         for root in app_roots:
-    #             for dirpath, _, filenames in os.walk(root):
-    #                 for file in filenames:
-    #                     if query_lower in file.lower() and file.endswith(".exe"):
-    #                         matches.append(os.path.join(dirpath, file))
-    #                         if len(matches) >= 5:
-    #                             break
-    #                 if len(matches) >= 5:
-    #                     break
-    #             if len(matches) >= 5:
-    #                 break
-
-    #     # --- Output ---
-    #     if matches:
-    #         reply = "📂 Found files:\n" + "\n".join(matches[:5])
-    #     else:
-    #         reply = f"❌ No files found for '{query}'."
-
-    #     self.display_message("🤖", reply)
+       
 
 
     def prompt_find_file(self):
@@ -614,33 +663,6 @@ class ChatbotUI:
 
 
 
-
-
-
-        # query = simpledialog.askstring("Find File", "Enter filename or keyword:")
-        # if query:
-        #     search_roots = ["C:/Users", "D:/", os.getcwd()]  # 👈 customize your local search roots
-        #     matches = []
-        #     for root in search_roots:
-        #         matches.extend(glob.glob(os.path.join(root, f"**/*{query}*"), recursive=True))
-
-        #     if matches:
-        #         reply = "📂 Found files:\n" + "\n".join(matches[:5])  # show top 5
-        #     else:
-        #         reply = "❌ No files found."
-
-
-
-        # if query:
-        #     matches = glob.glob(f"**/*{query}*", recursive=True)
-        #     if matches:
-        #         reply = "Found files:\n" + "\n".join(matches[:10])  # show top 10
-        #     else:
-        #         reply = "No files found."
-            
-            # self.display_message("🤖", reply)
-            # self.save_transcript("assistant", reply)
-
     #MEMORY
     def setup_memory_tab(self, notebook):
         frame = ttk.Frame(notebook)
@@ -701,42 +723,7 @@ class ChatbotUI:
         delete_fact(k)
         self.refresh_memory()
 
-    # def delete_memory(key):
-    #     conn = sqlite3.connect(DB_PATH)
-    #     cursor = conn.cursor()
-
-    #     if key == "all":
-    #         cursor.execute("DELETE FROM memory")
-    #         conn.commit()
-    #         conn.close()
-    #         return "🗑️ All memory cleared."
-    #     else:
-    #         cursor.execute("DELETE FROM memory WHERE key = ?", (key,))
-    #         conn.commit()
-    #         conn.close()
-    #         return f"🗑️ Memory for '{key}' deleted."   
-
-    # def display_memory_card(self, payload):
-    #     frame = tk.Frame(self.chat_display, bg="#f9f9f9", bd=1, relief="solid", padx=5, pady=5)
-        
-    #     if payload["type"] == "memory_item":
-    #         k, v, t = payload["data"]
-    #         tk.Label(frame, text=f"{k}: {v}", font=("Arial", 11, "bold"), anchor="w").pack(fill="x")
-    #         tk.Label(frame, text=f"Updated: {t}", font=("Arial", 9), fg="gray", anchor="w").pack(fill="x")
-
-    #     elif payload["type"] == "memory_list":
-    #         for k, v, t in payload["data"]:
-    #             row = tk.Frame(frame, bg="#f9f9f9")
-    #             tk.Label(row, text=k, font=("Arial", 11, "bold"), width=15, anchor="w").pack(side="left")
-    #             tk.Label(row, text=v, font=("Arial", 11), anchor="w").pack(side="left", expand=True, fill="x")
-    #             tk.Label(row, text=t.split("T")[0], font=("Arial", 9), fg="gray", anchor="e").pack(side="right")
-    #             row.pack(fill="x", pady=2)
-
-
-        # # Insert the frame into chat_display
-        # self.chat_display.window_create(tk.END, window=frame)
-        # self.chat_display.insert(tk.END, "\n")  # spacing
-
+    
     
 
 
