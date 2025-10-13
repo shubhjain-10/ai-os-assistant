@@ -1,0 +1,17 @@
+[7236:16524:1009/192146.800:VERBOSE1:chrome\updater\updater.cc:411] Version: 142.0.7416.0, opt, x86_64, command line: "C:\Program Files (x86)\Google\Update\GoogleUpdate.exe"
+[7236:16524:1009/192146.800:VERBOSE1:chrome\updater\updater.cc:414] OS version: 10.0.26100.6584, System uptime (seconds): 235018, parent pid: 9844
+[7236:16524:1009/192146.800:VERBOSE1:chrome\updater\updater.cc:325] available: 5800180K, total: 18843536K
+[8:15056:1009/192146.827:VERBOSE1:chrome\updater\updater.cc:411] Version: 142.0.7416.0, opt, x86_64, command line: "C:\Program Files (x86)\Google\Update\GoogleUpdate.exe" --crash-handler --system "--database=C:\Program Files (x86)\Google\GoogleUpdater\142.0.7416.0\Crashpad" --url=https://clients2.google.com/cr/report --annotation=prod=Update4 --annotation=ver=142.0.7416.0 "--attachment=C:\Program Files (x86)\Google\GoogleUpdater\updater.log" --initial-client-data=0x274,0x278,0x27c,0x1e4,0x280,0x7ff79e4d7cc4,0x7ff79e4d7cd0,0x7ff79e4d7ce0
+[8:15056:1009/192146.827:VERBOSE1:chrome\updater\updater.cc:414] OS version: 10.0.26100.6584, System uptime (seconds): 235018, parent pid: 7236
+[8:15056:1009/192146.827:VERBOSE1:chrome\updater\updater.cc:325] available: 5796316K, total: 18843536K
+[7236:16524:1009/192146.830:VERBOSE1:chrome\updater\crash_reporter.cc:120] Crash handler launched and ready.
+[7236:16524:1009/192146.830:ERROR:chrome\updater\crash_client.cc:116] Failed to fetch completed crash reports: 3
+[7236:16524:1009/192146.830:ERROR:chrome\updater\crash_client.cc:132] Failed to fetch pending crash reports: 3
+[7236:16524:1009/192146.830:VERBOSE2:chrome\updater\usage_stats_permissions_win.cc:77] usage stats enabled by app {8a69d345-d564-463c-aff1-a69d9e530f96}
+[7236:16524:1009/192146.830:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:181] CreateFile C:\Program Files (x86)\Google\GoogleUpdater\142.0.7416.0\Crashpad\settings.dat: Access is denied. (0x5)
+[7236:16524:1009/192146.830:ERROR:third_party\crashpad\crashpad\util\file\file_io_win.cc:181] CreateFile C:\Program Files (x86)\Google\GoogleUpdater\142.0.7416.0\Crashpad\settings.dat: Access is denied. (0x5)
+[7236:16524:1009/192146.830:VERBOSE1:chrome\updater\updater.cc:97] Crash reporting initialized.
+[7236:16524:1009/192146.830:VERBOSE1:chrome\updater\updater.cc:147] IsUserAdmin: 0, IsUserNonElevatedAdmin: 1, IsUACOn: 1, IsElevatedWithUACOn: 0, LUA: 1
+[7236:16524:1009/192146.830:VERBOSE1:chrome\updater\updater.cc:230] Unknown command line switch.
+[7236:16524:1009/192146.830:VERBOSE1:chrome\updater\updater.cc:423] UpdaterMain (--) returned 75009.
+[8:15056:1009/192146.841:VERBOSE1:chrome\updater\updater.cc:423] UpdaterMain (--crash-handler) returned 0.

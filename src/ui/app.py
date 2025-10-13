@@ -27,6 +27,7 @@ from scipy.io.wavfile import write
 import whisper
 import tempfile
 from faster_whisper import WhisperModel
+import pyttsx3
 
 import warnings
 warnings.filterwarnings("ignore", message="FP16 is not supported on CPU; using FP32 instead")
@@ -115,6 +116,13 @@ class ChatbotUI:
         self.root.title("AI Chatbot")
 
         self.whisper_model = WhisperModel("base")
+
+        self.tts_engine = pyttsx3.init()
+        self.is_voice_mode = False  # Tracks if mic mode is active
+        voices = self.tts_engine.getProperty('voices')
+        self.tts_engine.setProperty('voice', voices[1].id)  # 0=male, 1=female (varies)
+        self.tts_engine.setProperty('rate', 180)  # speed
+        
 
         # ---------------- Transcript setup ----------------
         TRANSCRIPT_DIR = os.path.join(PROJECT_ROOT, "data", "transcripts")
@@ -281,6 +289,7 @@ class ChatbotUI:
         if not user_msg:
             return
 
+        should_speak = self.is_voice_mode
         # Display user message in GUI
         #self.insert_message(user_msg, "user")
         self.display_message("You", user_msg)
@@ -357,6 +366,68 @@ class ChatbotUI:
             self.save_transcript("assistant", reply)
             self.messages.append({"role": "assistant", "content": reply})
 
+            # Handle TTS if voice mode was active
+            if should_speak:
+                print(f"[DEBUG] TTS starting for reply: {reply[:50]}...")
+                try:
+                    # Show speaking indicator
+                    self.root.after(0, self._show_speaking_label)
+                    try :
+                        if hasattr(self, 'tts_engine'):
+                            self.tts_engine.stop()
+                            del self.tts_engine
+                            print("[DEBUG] Old TTS engine cleaned up")
+                    except:
+                        pass
+
+                    time.sleep(0.1)  # brief pause to ensure label is shown
+                    self.tts_engine = pyttsx3.init()
+                    voices = self.tts_engine.getProperty('voices')
+                    if len(voices) > 1:
+                        self.tts_engine.setProperty('voice', voices[1].id)
+                    else:
+                        self.tts_engine.setProperty('voice', voices[0].id)
+                    self.tts_engine.setProperty('rate', 180)
+                    
+                    print("[DEBUG] New TTS engine initialized")
+
+                    # Speak and wait
+                    self.tts_engine.say(reply)
+                    self.tts_engine.runAndWait()
+                    print("[DEBUG] TTS completed successfully")
+
+                except Exception as e:
+                    print(f"[ERROR] TTS error: {e}")
+                    logger.error(f"TTS error: {e}")
+                finally:
+                    # Hide speaking indicator
+                    self.root.after(0, self._hide_speaking_label)
+                    print("[DEBUG] Voice mode complete, resetting flag")
+                    
+
+                #     # Create new TTS engine instance for reliability
+                #     tts = pyttsx3.init()
+                #     voices = tts.getProperty('voices')
+                #     tts.setProperty('voice', voices[1].id if len(voices) > 1 else voices[0].id)
+                #     tts.setProperty('rate', 180)
+                    
+                #     # Speak and wait
+                #     tts.say(reply)
+                #     tts.runAndWait()
+                #     tts.stop()  # Explicitly stop the engine
+                    
+                #     print("[DEBUG] TTS completed successfully")
+                    
+                # except Exception as e:
+                #     print(f"[ERROR] TTS error: {e}")
+                #     logger.error(f"TTS error: {e}")
+                # finally:
+                #     # Hide speaking indicator
+                #     self.root.after(0, self._hide_speaking_label)
+                #     print("[DEBUG] Voice mode complete, resetting flag")
+            # Reset voice mode flag
+            self.is_voice_mode = False
+         
 
             def strip_emojis(text: str) -> str:
                 """Remove emojis/unicode characters so Windows logging doesn't break"""
@@ -456,11 +527,52 @@ class ChatbotUI:
         # dot_count += 1
         # self.root.after(500, self._animate_listening, dot_count)  # Update every 500ms
 
+    def _show_speaking_label(self):
+        """Display an animated 'Speaking...' label while TTS runs"""
+        self.speaking_label = tk.Label(
+            self.root,
+            text="🔊 Speaking",
+            font=("Arial", 12, "bold"),
+            fg="blue",
+            bg=BG_COLOR
+        )
+        print("Showing speaking label...")
+        self.speaking_label.pack(pady=10)
+        self._speaking_animation_running = True
+        self._animate_speaking(step=0)
+
+    def _animate_speaking(self, step=0):
+        print("Animating speaking label...")
+        """Animate speaking label with dots"""
+        if not getattr(self, "_speaking_animation_running", False):
+            print("Stopping speaking label animation.")
+            return
+        if not hasattr(self, "speaking_label") or not self.speaking_label.winfo_exists():
+            print("Speaking label no longer exists. Stopping animation.")
+            return
+        print("Updating speaking label...")
+        patterns = ["🔊 Speaking   ", "🔊 Speaking.  ", "🔊 Speaking.. ", "🔊 Speaking..."]
+        self.speaking_label.config(text=patterns[step % len(patterns)])
+        self.root.after(400, self._animate_speaking, step + 1)
+
+    def _hide_speaking_label(self):
+        """Remove speaking label"""
+        self._speaking_animation_running = False
+        if hasattr(self, "speaking_label") and self.speaking_label.winfo_exists():
+            self.speaking_label.destroy()
+
+
     def _end_listening_ui(self):
         """Remove listening label and restore full UI"""
         self._listening_animation_running = False  # Stop the animation
+        # if hasattr(self, "_listening_animation_id"):
+        #     self.root.after_cancel(self._listening_animation_id)
+
+        # Then remove the label if it exists
         if hasattr(self, "listening_label") and self.listening_label.winfo_exists():
             self.listening_label.destroy()
+
+        # Finally restore buttons and text box
         self.restore_ui_after_mic()
 
 
@@ -510,6 +622,8 @@ class ChatbotUI:
     def _record_and_transcribe(self):
 
         try:
+            print("[DEBUG] Voice recording started...")  # Step 1: recording begins
+
             duration = 5  # seconds
             samplerate = 16000
             default_input = sd.default.device[0]  # Use default input device
@@ -521,18 +635,23 @@ class ChatbotUI:
                         dtype='int16',
                         device=default_input)
             sd.wait()  # Wait until recording finishes
+            print("[DEBUG] Voice recording finished. Starting transcription...")  # Step 2
 
             # Save to temp WAV file
             audio_path = "temp_audio.wav"
             write(audio_path, samplerate, audio)
+            
 
             # Transcribe using faster-whisper
             segments, _ = self.whisper_model.transcribe(audio_path)
             text = " ".join([seg.text for seg in segments]).strip()
+            print(f"[DEBUG] Transcription complete: {text}")  # Step 3
 
             # Update GUI and automatically send to chatbot
             self.root.after(0, self._end_listening_ui)
             self.root.after(100, self._send_transcribed_text, text)
+
+            print("[DEBUG] Voice deactivated — UI reset triggered ✅")  # Step 4
 
         except Exception as e:
             self.root.after(0, self.exit_recording_mode)
@@ -546,14 +665,18 @@ class ChatbotUI:
             #self.display_message("🎤 You said", text)
 
             # Insert into input box (optional, can be skipped)
+            self.is_voice_mode = True  # ✅ Voice mode ON
+            print("Voice mode activated.")
             self.user_input.delete(0, tk.END)
             self.user_input.insert(0, text)
+
 
             # Automatically send the message to chatbot
             self.send_message()
         else:
             self.display_message("🤖", "Didn't catch that — please try again.")
-                
+            self.is_voice_mode = False
+            print("Voice mode deactivated.")
 
     # ---------------- Commands Functions ----------------
     def show_time(self):

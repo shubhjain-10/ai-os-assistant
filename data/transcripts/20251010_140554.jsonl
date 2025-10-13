@@ -1,0 +1,8 @@
+{"role": "user", "content": "hello how are you?  i am fine  absolutely good", "timestamp": "2025-10-10T14:06:22.327650"}
+{"role": "assistant", "content": "Hello! I'm glad to hear that you're doing well. How can I assist you today?", "timestamp": "2025-10-10T14:06:24.496676"}
+{"role": "user", "content": "What time is it?", "timestamp": "2025-10-10T14:06:46.605956"}
+{"role": "assistant", "content": "2025-10-10 14:06:46", "timestamp": "2025-10-10T14:06:46.646821"}
+{"role": "user", "content": "what time is it?", "timestamp": "2025-10-10T14:06:58.400179"}
+{"role": "assistant", "content": "2025-10-10 14:06:58", "timestamp": "2025-10-10T14:06:58.458445"}
+{"role": "user", "content": "helllo", "timestamp": "2025-10-10T14:07:03.921575"}
+{"role": "assistant", "content": "Hello! How can I assist you today?", "timestamp": "2025-10-10T14:07:05.341686"}
