@@ -1,0 +1,5 @@
+{"role": "user", "content": "hello", "timestamp": "2025-10-13T19:14:20.878327"}
+{"role": "assistant", "content": "Hello! How can I assist you today?", "timestamp": "2025-10-13T19:14:22.272751"}
+{"role": "user", "content": "how are you", "timestamp": "2025-10-13T19:14:28.167859"}
+{"role": "assistant", "content": "I'm just a computer program, so I don't have feelings, but I'm here and ready to help you! How can I assist you today?", "timestamp": "2025-10-13T19:14:29.515950"}
+{"role": "user", "content": "exit", "timestamp": "2025-10-13T19:14:36.411217"}

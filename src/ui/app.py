@@ -82,6 +82,85 @@ def get_fact(conn, key):
     result = cursor.fetchone()
     return result[0] if result else None
 
+MEMORY_FILE = "memory.json"
+
+def load_memory():
+    if os.path.exists(MEMORY_FILE):
+        with open(MEMORY_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    print("No existing memory file found. Starting fresh.")
+    return {"sessions": [], "summary": ""}
+
+def save_memory(memory):
+    print("Saving memory...")
+    with open(MEMORY_FILE, "w", encoding="utf-8") as f:
+        print("Writing to memory.json...")
+        json.dump(memory, f, indent=2)
+
+def summarize_session(session_messages):
+    # Load existing memory
+    memory_file = "memory.json"
+    if not os.path.exists(memory_file):
+        print("exists1")
+        memory_data = {"sessions": [], "summary": ""}
+    else:
+        print("exists2")
+        with open(memory_file, "r") as f:
+            print("exists3")
+            memory_data = json.load(f)
+
+    # Create a summary for this session
+    summary = " | ".join([f"{m['role']}: {m['content']}" for m in session_messages])
+    memory_data["sessions"].append(summary)
+    print("Session summary created.")
+    # Update the overall summary
+    all_sessions_text = " ".join(memory_data["sessions"])
+    memory_data["summary"] = f"Summary of all sessions so far: {all_sessions_text[:300]}..."  # short preview
+    print("Overall summary updated.")
+    # Save back to memory.json
+    with open(MEMORY_FILE, "w") as f:
+        print("Saving to memory.json...")
+        json.dump(memory_data, f, indent=2)
+    
+    return summary
+
+def update_memory(messages):
+    print("Updating memory...")
+    memory = load_memory()
+    session_summary = summarize_session(messages)
+
+    # Combine with previous memory summary
+    combined_prompt = f"""
+Previous summary:
+{memory['summary']}
+
+  
+
+New session summary:
+{session_summary}
+
+
+Update and shorten the overall summary to keep it concise but informative:
+"""
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": combined_prompt}],
+        max_tokens=150
+    )
+
+    print("LLM response received.")
+    updated_summary = response.choices[0].message.content.strip()
+
+    # Save updates
+    memory["sessions"].append(session_summary)
+    memory["summary"] = updated_summary
+    save_memory(memory)
+    print("Memory updated and saved.")
+
+    return updated_summary
+
+
+
 
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -270,6 +349,7 @@ class ChatbotUI:
         self.chat_display.insert(tk.END, f"{sender}: {message}\n")
         self.chat_display.config(state='disabled')
         self.chat_display.see(tk.END)
+        self.messages.append({"role": "assistant" if sender == "🤖" else "user", "content": message})
 
 
 
@@ -333,6 +413,23 @@ class ChatbotUI:
         # Exit commands
         if user_msg.lower() in ["exit", "quit"]:
             self.display_message("🤖", "Goodbye!")
+            print(1)
+            # root.quit()
+            # return
+            try:
+                update_memory(self.messages)
+                print(2)
+                self.display_message("🤖", "Session summary saved to memory.")
+    
+            except Exception as e:
+                self.display_message("🤖", f"Failed to save session summary: {e}")
+                logger.error(f"Memory update failed: {e}")
+                print("Update memory failed:", e)   # <-- print full exception
+                import traceback
+                traceback.print_exc()  
+                
+        # ---------------------------------------
+
             root.quit()
             return
 
@@ -365,6 +462,7 @@ class ChatbotUI:
             self.display_message("🤖", reply)
             self.save_transcript("assistant", reply)
             self.messages.append({"role": "assistant", "content": reply})
+
 
             # Handle TTS if voice mode was active
             if should_speak:
