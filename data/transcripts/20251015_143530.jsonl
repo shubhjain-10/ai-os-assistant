@@ -1,0 +1,4 @@
+{"role": "user", "content": "hello", "timestamp": "2025-10-15T14:35:57.064874"}
+{"role": "assistant", "content": "Hello! How can I assist you today?", "timestamp": "2025-10-15T14:36:02.765726"}
+{"role": "user", "content": "what time is it?", "timestamp": "2025-10-15T14:36:50.774583"}
+{"role": "assistant", "content": "2025-10-15 14:36:50", "timestamp": "2025-10-15T14:36:50.803678"}

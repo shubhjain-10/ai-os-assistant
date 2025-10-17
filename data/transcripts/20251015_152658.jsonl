@@ -1,0 +1,6 @@
+{"role": "user", "content": "hello", "timestamp": "2025-10-15T15:27:47.998656"}
+{"role": "assistant", "content": "Hello! How can I assist you today?", "timestamp": "2025-10-15T15:27:50.527117"}
+{"role": "user", "content": "what time is it?", "timestamp": "2025-10-15T15:28:45.771494"}
+{"role": "assistant", "content": "2025-10-15 15:28:45", "timestamp": "2025-10-15T15:28:45.847264"}
+{"role": "user", "content": "open chrome", "timestamp": "2025-10-15T15:28:49.533468"}
+{"role": "assistant", "content": "\u2705 Launched chrome", "timestamp": "2025-10-15T15:28:51.126767"}

@@ -28,6 +28,7 @@ import whisper
 import tempfile
 from faster_whisper import WhisperModel
 import pyttsx3
+from tkinter import messagebox
 
 import warnings
 warnings.filterwarnings("ignore", message="FP16 is not supported on CPU; using FP32 instead")
@@ -181,11 +182,12 @@ formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
 handler.setFormatter(formatter)
 logger.addHandler(handler)
 
-BG_COLOR = "#F5F5F5"
-BOT_COLOR = "#DCF8C6"
-USER_COLOR = "#AED6F1"
-HEADER_COLOR = "#128C7E"
-TEXT_COLOR = "#000000"
+# ---- Dark mode theme colors ----
+BG_COLOR = "#1E1E1E"
+USER_COLOR = "#0B93F6"      # Bright blue for user
+BOT_COLOR = "#262D31"       # Dark gray bubble
+TEXT_COLOR = "#FFFFFF"
+ACCENT_COLOR = "#128C7E"
 
 # ---------------- GUI ----------------
 class ChatbotUI:
@@ -198,6 +200,10 @@ class ChatbotUI:
 
         self.tts_engine = pyttsx3.init()
         self.is_voice_mode = False  # Tracks if mic mode is active
+        self.is_listening = False  # Tracks if mic is actively recording
+        self.is_speaking = False   # Tracks if TTS is currently playing
+
+        
         voices = self.tts_engine.getProperty('voices')
         self.tts_engine.setProperty('voice', voices[1].id)  # 0=male, 1=female (varies)
         self.tts_engine.setProperty('rate', 180)  # speed
@@ -218,62 +224,119 @@ class ChatbotUI:
         root.geometry("500x600")
         root.config(bg=BG_COLOR)
 
-        # SIDEBAR
-        self.sidebar_frame = tk.Frame(root, width=150, bg="#f0f0f0")
-        self.sidebar_frame.pack(side=tk.LEFT, fill=tk.Y, padx=5, pady=5)
-        tk.Label(self.sidebar_frame, text="Commands", bg="#f0f0f0", font=("Arial", 12, "bold")).pack(pady=5)
+        # # SIDEBAR
+        # self.sidebar_frame = tk.Frame(root, width=150, bg="#f0f0f0")
+        # self.sidebar_frame.pack(side=tk.LEFT, fill=tk.Y, padx=5, pady=5)
+        # tk.Label(self.sidebar_frame, text="Commands", bg="#f0f0f0", font=("Arial", 12, "bold")).pack(pady=5)
 
-        # Time button
-        tk.Button(self.sidebar_frame, text="Time", command=self.show_time).pack(fill=tk.X, pady=2)
+        # # Time button
+        # tk.Button(self.sidebar_frame, text="Time", command=self.show_time).pack(fill=tk.X, pady=2)
 
-        # Open URL button
-        tk.Button(self.sidebar_frame, text="Open URL", command=self.prompt_open_url).pack(fill=tk.X, pady=2)
+        # # Open URL button
+        # tk.Button(self.sidebar_frame, text="Open URL", command=self.prompt_open_url).pack(fill=tk.X, pady=2)
 
-        # Launch App dropdown + button
-        apps = ["notepad", "calc", "mspaint"]
-        self.launch_app_var = tk.StringVar()
-        self.launch_app_var.set(apps[0])
-        tk.OptionMenu(self.sidebar_frame, self.launch_app_var, *apps).pack(fill=tk.X, pady=2)
-        tk.Button(self.sidebar_frame, text="Launch App", command=self.launch_selected_app).pack(fill=tk.X, pady=2)
+        # # Launch App dropdown + button
+        # apps = ["notepad", "calc", "mspaint"]
+        # self.launch_app_var = tk.StringVar()
+        # self.launch_app_var.set(apps[0])
+        # tk.OptionMenu(self.sidebar_frame, self.launch_app_var, *apps).pack(fill=tk.X, pady=2)
+        # tk.Button(self.sidebar_frame, text="Launch App", command=self.launch_selected_app).pack(fill=tk.X, pady=2)
 
-        # Find File button
-        tk.Button(self.sidebar_frame, text="Find File", command=self.prompt_find_file).pack(fill=tk.X, pady=2)
+        # # Find File button
+        # tk.Button(self.sidebar_frame, text="Find File", command=self.prompt_find_file).pack(fill=tk.X, pady=2)
 
+        # Remove or comment out your sidebar_frame code
 
+       # ---- Top frame for status indicator ----
+        self.status_frame = tk.Frame(root, height=30, bg=BG_COLOR)  # same as chat background
+        self.status_frame.pack(fill=tk.X, pady=(5, 0))  # small padding at top
 
-        self.status_frame = tk.Frame(root, height=20)
-        self.status_frame.pack(fill=tk.X)
-        self.status_indicator = tk.Canvas(self.status_frame, width=20, height=20)
-        self.status_indicator.pack(side=tk.RIGHT, padx=10, pady=2)
+        self.status_indicator = tk.Canvas(self.status_frame, width=20, height=20, bg=BG_COLOR, highlightthickness=0)
+        self.status_indicator.pack(side=tk.RIGHT, padx=10, pady=5)
         self.update_status("green")  # Default: all OK
+
+        # ---- Top frame for big command button (below status) ----
+        top_frame = tk.Frame(root, bg=BG_COLOR)
+        top_frame.pack(side=tk.TOP, anchor="ne", padx=10, pady=(5, 10))  # below indicator
+
+        # ---- Big command dropdown button ----
+        self.commands_button = tk.Menubutton(
+            top_frame,
+            text="Commands ▼",  # Downward arrow
+            bg=ACCENT_COLOR,
+            fg="white",
+            font=("Arial", 12, "bold"),
+            relief="raised",
+            padx=12,
+            pady=6
+        )
+        self.commands_button.pack()
+
+        # ---- Menu for Menubutton ----
+        commands_menu = tk.Menu(self.commands_button, tearoff=0, bg=BG_COLOR, fg=TEXT_COLOR, font=("Arial", 11))
+        self.commands_button.config(menu=commands_menu)
+
+        # Add commands to dropdown
+        commands_menu.add_command(label="Show Time", command=self.show_time)
+        commands_menu.add_command(label="Open URL", command=self.prompt_open_url)
+
+        # Launch App submenu
+        apps = ["notepad", "calc", "mspaint"]
+        launch_menu = tk.Menu(commands_menu, tearoff=0, bg=BG_COLOR, fg=TEXT_COLOR, font=("Arial", 11))
+        for app in apps:
+            launch_menu.add_command(label=app, command=lambda a=app: self.launch_selected_app(a))
+        commands_menu.add_cascade(label="Launch App", menu=launch_menu)
+
+        # Find File
+        commands_menu.add_command(label="Find File", command=self.prompt_find_file)
 
 
         # Chat display
-        self.chat_display = scrolledtext.ScrolledText(root, state='disabled')
+        self.chat_display = scrolledtext.ScrolledText(root, state='disabled',bg=BG_COLOR, fg=TEXT_COLOR, wrap='word', font=("Arial", 12), relief='flat')
         self.chat_display.pack(padx=10, pady=10, fill=tk.BOTH, expand=True)
+        
 
         # self.chat_display = scrolledtext.ScrolledText(root, state='disabled')
         # self.chat_display.pack(padx=10, pady=10, fill=tk.BOTH, expand=True)
 
-        # Input box
-        self.user_input = tk.Entry(root)
+        # Multi-line expanding input box
+        self.user_input = tk.Text(root, bg="#2C2F33", fg="white", insertbackground="white",
+                                relief="flat", font=("Arial", 15), height=1, wrap="word")
         self.user_input.pack(padx=10, pady=5, fill=tk.X)
-        self.user_input.bind("<Return>", self.send_message) 
+        self.user_input.bind("<Return>", self._on_enter)
+        self.user_input.bind("<KeyRelease>", self._auto_resize_input) 
+
 
         # Button frame (Send + Mic together)
-        btn_frame = tk.Frame(root)
+        btn_frame = tk.Frame(root, bg=BG_COLOR)
         btn_frame.pack(padx=10, pady=5)
         self.btn_frame = btn_frame
 
         self._listening_animation_running = False
 
         # Send button
-        send_btn = tk.Button(btn_frame, text="Send", command=self.send_message)
+        send_btn = tk.Button(btn_frame, text="Send", command=self.send_message,
+                     bg=ACCENT_COLOR, fg="white", relief="flat", font=("Arial", 11, "bold"))
         send_btn.pack(side=tk.LEFT, padx=5)
 
-        # 🔴 Added Mic Button
-        mic_btn = tk.Button(btn_frame, text="🎤 Mic", command=self.mic_input)
+        # 🎤 Mic Button
+        mic_btn = tk.Button(btn_frame, text="🎤 Mic", command=self.mic_input,
+                            bg=ACCENT_COLOR, fg="white", relief="flat", font=("Arial", 11, "bold"))
         mic_btn.pack(side=tk.LEFT, padx=5)
+        self.mic_btn = mic_btn  # Now correctly defined before assigning
+
+        # ❌ Cancel mic button (hidden initially)
+        self.cancel_mic_btn = tk.Button(btn_frame, text="❌ Cancel", command=self.cancel_mic,
+                                        bg="#d9534f", fg="white", relief="flat", font=("Arial", 11, "bold"))
+        self.cancel_mic_btn.pack(side=tk.LEFT, padx=5)
+        self.cancel_mic_btn.pack_forget()
+
+        # 🛑 Stop Speaking button (hidden initially)
+        self.stop_tts_btn = tk.Button(btn_frame, text="🛑 Stop", command=self.stop_speaking,
+                                    bg="#d9534f", fg="white", relief="flat", font=("Arial", 11, "bold"))
+        self.stop_tts_btn.pack(side=tk.LEFT, padx=5)
+        self.stop_tts_btn.pack_forget()
+
 
 
         self.log_visible = False
@@ -297,6 +360,30 @@ class ChatbotUI:
         self.log_file = log_file
 
         self.display_message("🤖", "Hello! I am your chatbot. Type 'exit' to quit.")
+
+    def _auto_resize_input(self, event=None):
+        """Auto-expand input box as user types (including wrapped text)."""
+        widget = self.user_input
+        widget.update_idletasks()
+
+        # Get pixel height of content
+        try:
+            content_height = widget.count("1.0", "end", "ypixels")[0]
+            line_height = widget.dlineinfo("1.0")[3] if widget.dlineinfo("1.0") else 20
+            new_height = max(1, min(6, int((content_height + line_height - 1) / line_height)))
+            widget.config(height=new_height)
+        except Exception:
+            pass
+        self.user_input.bind("<KeyRelease>", self._auto_resize_input)
+
+
+    def _on_enter(self, event):
+        """Send message when Enter is pressed (Shift+Enter makes a new line)."""
+        if event.state & 0x0001:  # Shift is held down
+            return  # allow newline
+        self.send_message()
+        return "break"  # prevent newline insertion
+
 
     def update_status(self, color: str):
         """Update top-bar status indicator color"""
@@ -345,12 +432,175 @@ class ChatbotUI:
 
 
     def display_message(self, sender, message):
+
+        """Display user or bot messages with rounded chat bubbles and Unicode support."""
+
+        def open_link(event,url) :
+            webbrowser.open(url)
+
+        # ✅ Enable Unicode so math/chem symbols display properly
+        try:
+            message = str(message).encode('utf-8').decode('utf-8')
+        except Exception:
+            pass
+
+        # Create a container frame for the bubble
+        bubble_frame = tk.Frame(self.chat_display, bg=BG_COLOR)
+
+        # --- Style setup ---
+        if sender == "You":
+            bubble_color = USER_COLOR
+            anchor_side = "center"   # ✅ Centered user messages
+            justify_side = "center"
+        else:
+            bubble_color = BOT_COLOR
+            anchor_side = "w"        # ✅ Bot replies on left
+            justify_side = "left"
+
+        content_frame = tk.Frame(bubble_frame, bg=bubble_color, padx=14, pady=12)
+        content_frame.pack(anchor=anchor_side, padx=8, pady=5, ipadx=6, ipady=4)
+
+        # --- Split text and URLs ---
+        parts = re.split(r"(https?://[^\s\)\]\}>]+)", message)
+
+        for part in parts:
+            if re.match(r"https?://[^\s]+", part):
+                # ✅ Link part
+                link_label = tk.Label(
+                    content_frame,
+                    text=part,
+                    fg="lightblue",
+                    bg=bubble_color,
+                    font=("Segoe UI", 12, "underline"),
+                    cursor="hand2",
+                    wraplength=550,
+                    justify=justify_side
+                )
+                link_label.pack(anchor=anchor_side, fill="x")
+                link_label.bind("<Button-1>", lambda e, link=part.rstrip('.,);]}>'): open_link(e, link))
+            else:
+                # ✅ Normal text part
+                text_label = tk.Label(
+                    content_frame,
+                    text=part,
+                    fg=TEXT_COLOR,
+                    bg=bubble_color,
+                    font=("Segoe UI", 12),
+                    wraplength=550,
+                    justify=justify_side
+                )
+                text_label.pack(anchor=anchor_side, fill="x")
+
+        # # --- Create a text bubble ---
+        # msg_text = tk.Text(
+        #     bubble_frame,
+        #     bg=bubble_color,
+        #     fg=TEXT_COLOR,
+        #     wrap = "word",
+        #     padx=14,
+        #     pady=8,
+        #     font=("Segoe UI", 12),
+        #     relief="flat",
+        #     bd=0,
+        #     height = 1,
+        #     width = 40
+        # )
+
+        # msg_text.insert("1.0", message)
+        # # Resize height to fit content
+        # msg_text.update_idletasks()
+        # lines = int(msg_text.index('end-1c').split('.')[0])
+        # msg_text.config(height=lines)
+        # msg_text.config(state="disabled")  # read-only
+        # msg_text.pack(anchor=anchor_side, padx=8, pady=5, ipadx=6, ipady=4)
+
+        btn_frame = tk.Frame(bubble_frame, bg=BG_COLOR)
+        btn_frame.pack(anchor=anchor_side, pady=(2, 0))
+        
+
+        # --- Rounded edges simulation ---
+        # msg_label.config(highlightbackground=BG_COLOR, highlightthickness=1)
+        # msg_label.pack(anchor=anchor_side, padx=8, pady=5, ipadx=6, ipady=4)
+
+        # url_pattern = r"https?://[^\s]+"
+        # urls = re.findall(url_pattern, message)
+        # for url in urls:
+        #     start_idx = msg_text.search(url, "1.0", tk.END)
+        #     if start_idx:
+        #         end_idx = f"{start_idx}+{len(url)}c"
+        #         msg_text.tag_add(url, start_idx, end_idx)
+        #         msg_text.tag_config(url, foreground="blue", underline=True)
+        #         msg_text.tag_bind(url, "<Button-1>", lambda e, link=url: webbrowser.open(link))
+
+        # --- Add to chat display ---
         self.chat_display.config(state='normal')
-        self.chat_display.insert(tk.END, f"{sender}: {message}\n")
+        self.chat_display.window_create(tk.END, window=bubble_frame)
+        self.chat_display.insert(tk.END, "\n\n\n")
         self.chat_display.config(state='disabled')
         self.chat_display.see(tk.END)
-        self.messages.append({"role": "assistant" if sender == "🤖" else "user", "content": message})
+        
 
+        # self.chat_display.config(state='normal')
+        # self.chat_display.insert(tk.END, f"{sender}: {message}\n")
+        # self.chat_display.config(state='disabled')
+        # self.chat_display.see(tk.END)
+        # self.messages.append({"role": "assistant" if sender == "🤖" else "user", "content": message})
+
+        # ---- Smooth Toast ----
+        def show_toast(msg):
+            toast = tk.Label(self.root, text=msg, bg="#333", fg="white", font=("Arial", 9))
+            toast.place(relx=0.5, rely=0.95, anchor="center")
+            toast.after(1500, toast.destroy)
+
+        def copy_text():
+            self.root.clipboard_clear()
+            self.root.clipboard_append(message)
+            self.root.update()  # now it stays after closing 
+
+            # Smooth toast instead of messagebox (non-blocking)
+            toast = tk.Label(self.root, text="✅ Copied!", bg="#333", fg="white", font=("Arial", 9))
+            toast.place(relx=0.5, rely=0.95, anchor="center")
+            self.root.after(1000, toast.destroy)
+
+        def edit_message():
+            # Replace label with editable entry
+            edit_window = tk.Toplevel(self.root)
+            edit_window.title("Edit Message")
+            edit_window.config(bg=BG_COLOR)
+            edit_window.geometry("400x150")
+
+            tk.Label(edit_window, text="Edit your message:", bg=BG_COLOR, fg="white").pack(pady=5)
+            entry = tk.Entry(edit_window, bg="#2C2F33", fg="white", relief="flat", font=("Arial", 12))
+            entry.insert(0, message)
+            entry.pack(padx=10, pady=10, fill=tk.X)
+
+            def save_edit():
+                new_text = entry.get().strip()
+                if new_text:
+                    edit_window.destroy()
+                # Resend the updated message
+                    self.display_message("You", new_text)
+                    self.save_transcript("user", new_text)
+                    threading.Thread(target=lambda: self._resend_edited_message(new_text), daemon=True).start()
+            tk.Button(edit_window, text="Save", command=save_edit, bg=ACCENT_COLOR, fg="white", relief="flat").pack(pady=5)
+
+        copy_btn = tk.Button(btn_frame, text="📋 Copy", command=copy_text, bg=BG_COLOR, fg="white", relief="flat", font=("Arial", 9))
+        copy_btn.pack(side="left", padx=3)
+
+        # Only user messages can be edited
+        if sender == "You":
+            edit_btn = tk.Button(btn_frame, text="✏️ Edit", command=edit_message, bg=BG_COLOR, fg="white", relief="flat", font=("Arial", 9))
+            edit_btn.pack(side="left", padx=3)
+
+        # --- Pack message bubble last ---
+        bubble_frame.pack(anchor=anchor_side, padx=10, pady=(2, 0))
+
+        # --- Add to chat display ---
+        self.chat_display.config(state='normal')
+        self.chat_display.window_create(tk.END, window=bubble_frame)
+        self.chat_display.insert(tk.END, "\n")
+        self.chat_display.config(state='disabled')
+        self.chat_display.see(tk.END)
 
 
     def save_transcript(self, role, content):
@@ -365,16 +615,18 @@ class ChatbotUI:
     
 
     def send_message(self, event=None):
-        user_msg = self.user_input.get().strip()
+        user_msg = self.user_input.get("1.0", "end-1c").strip()
+
         if not user_msg:
             return
 
-        should_speak = self.is_voice_mode
+        should_speak = getattr(self, "_auto_speak", False)
+        self._auto_speak = False  # reset after use
         # Display user message in GUI
         #self.insert_message(user_msg, "user")
         self.display_message("You", user_msg)
         self.save_transcript("user", user_msg)
-        self.user_input.delete(0, tk.END)
+        self.user_input.delete("1.0", tk.END)
         logger.info(f"User: {user_msg}")
         for h in logger.handlers:
             h.flush()
@@ -468,63 +720,32 @@ class ChatbotUI:
             if should_speak:
                 print(f"[DEBUG] TTS starting for reply: {reply[:50]}...")
                 try:
-                    # Show speaking indicator
-                    self.root.after(0, self._show_speaking_label)
-                    try :
+                    self.is_speaking = True
+                    self.stop_tts_btn.pack(side=tk.LEFT, padx=5)
+                    self._show_speaking_label()
+                    self._update_action_buttons()
+
+                    # Cleanup previous engine if active
+                    try:
                         if hasattr(self, 'tts_engine'):
                             self.tts_engine.stop()
                             del self.tts_engine
                             print("[DEBUG] Old TTS engine cleaned up")
-                    except:
+                    except Exception:
                         pass
 
-                    time.sleep(0.1)  # brief pause to ensure label is shown
                     self.tts_engine = pyttsx3.init()
-                    voices = self.tts_engine.getProperty('voices')
-                    if len(voices) > 1:
-                        self.tts_engine.setProperty('voice', voices[1].id)
-                    else:
-                        self.tts_engine.setProperty('voice', voices[0].id)
-                    self.tts_engine.setProperty('rate', 180)
-                    
-                    print("[DEBUG] New TTS engine initialized")
-
-                    # Speak and wait
                     self.tts_engine.say(reply)
                     self.tts_engine.runAndWait()
-                    print("[DEBUG] TTS completed successfully")
 
                 except Exception as e:
-                    print(f"[ERROR] TTS error: {e}")
-                    logger.error(f"TTS error: {e}")
+                    print(f"[ERROR] TTS failed: {e}")
                 finally:
-                    # Hide speaking indicator
-                    self.root.after(0, self._hide_speaking_label)
-                    print("[DEBUG] Voice mode complete, resetting flag")
-                    
+                    self.is_speaking = False
+                    self.stop_tts_btn.pack_forget()
+                    self._hide_speaking_label()
+                    self._update_action_buttons()
 
-                #     # Create new TTS engine instance for reliability
-                #     tts = pyttsx3.init()
-                #     voices = tts.getProperty('voices')
-                #     tts.setProperty('voice', voices[1].id if len(voices) > 1 else voices[0].id)
-                #     tts.setProperty('rate', 180)
-                    
-                #     # Speak and wait
-                #     tts.say(reply)
-                #     tts.runAndWait()
-                #     tts.stop()  # Explicitly stop the engine
-                    
-                #     print("[DEBUG] TTS completed successfully")
-                    
-                # except Exception as e:
-                #     print(f"[ERROR] TTS error: {e}")
-                #     logger.error(f"TTS error: {e}")
-                # finally:
-                #     # Hide speaking indicator
-                #     self.root.after(0, self._hide_speaking_label)
-                #     print("[DEBUG] Voice mode complete, resetting flag")
-            # Reset voice mode flag
-            self.is_voice_mode = False
          
 
             def strip_emojis(text: str) -> str:
@@ -547,6 +768,38 @@ class ChatbotUI:
 
         # Start LLM in a separate thread (prevents blocking GUI)
         threading.Thread(target=call_llm, daemon=True).     start()
+
+    def _resend_edited_message(self, new_text):
+        """Handles re-sending an edited user message and showing bot's reply."""
+        try:
+
+            self.user_input.config(state='disabled')
+
+            BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+            system_prompt_path = os.path.join(BASE_DIR, "..", "core", "system_prompt.txt")
+            with open(system_prompt_path, "r", encoding="utf-8") as f:
+                system_prompt = f.read().strip()
+
+            # 🔶 Update status to 'processing'
+            self.update_status("orange")
+
+            # Call your same routing logic
+            reply = route_message(new_text, system_prompt, self.root)
+
+            # 🔷 Update status back to OK
+            self.update_status("green")
+
+            # Display bot response and log it
+            self.display_message("🤖", reply)
+            self.save_transcript("assistant", reply)
+
+        except Exception as e:
+            self.display_message("🤖", f"Error: {e}")
+            logger.error(f"Edited message error: {e}")
+            self.update_status("red")
+        finally:
+            self.user_input.config(state='normal')
+
 
     def enter_recording_mode(self):
         """Hide text input, send, mic, and log toggle; show recording indicator"""
@@ -670,6 +923,9 @@ class ChatbotUI:
         if hasattr(self, "listening_label") and self.listening_label.winfo_exists():
             self.listening_label.destroy()
 
+        self.is_listening = False
+        self._update_action_buttons()
+
         # Finally restore buttons and text box
         self.restore_ui_after_mic()
 
@@ -677,37 +933,64 @@ class ChatbotUI:
     # 🔴 New Mic Button Function (Placeholder for now)
     def mic_input(self):
 
-        """Triggered when Mic button is pressed"""
-        self.user_input.pack_forget()
-        self.toggle_log_btn.pack_forget()
-        self.btn_frame.pack_forget()
+        """Start recording via Whisper and show Cancel button."""
+        if self.is_listening:
+            return  # already listening
+        self.is_listening = True
+        self._auto_speak = True 
+        self.is_voice_mode = True  # Enable voice mode
+        self.is_speaking = False
+        self._update_action_buttons()
+        self.mic_btn.pack_forget()
+        self.cancel_mic_btn.pack(side=tk.LEFT, padx=5)
+        self.update_status("orange")
+        self.display_message("🤖", "🎙 Listening... (press Cancel to stop)")
 
-        # Show listening label
-        self.listening_label = tk.Label(
-            self.root,
-            text="🎙 Listening",
-            font=("Arial", 12, "bold"),
-            fg="green"
-    )
-        self.listening_label.pack(pady=10)
-
-        # Start animation
-        self._listening_animation_running = True
-        self._animate_listening(step=0)
-
-
-        # # Show listening label (temporary status)
-        # self.listening_label = tk.Label(self.root, text="🎙 Listening... Speak now!", font=("Arial", 12, "bold"), fg="green")
-        # self.listening_label.pack(pady=10)
-
-        # Start background recording
         threading.Thread(target=self._record_and_transcribe, daemon=True).start()
+
+    def cancel_mic(self):
+        """Cancel microphone recording."""
+        if not self.is_listening:
+            return
+        self.is_listening = False
+        self.cancel_mic_btn.pack_forget()
+        self.mic_btn.pack(side=tk.LEFT, padx=5)
+        self.update_status("green")
+        self.display_message("🤖", "❌ Recording cancelled.")
+        self._update_action_buttons()
+    
+    def stop_speaking(self):
+        """Immediately stop TTS playback."""
+        if self.is_speaking and hasattr(self, 'tts_engine'):
+            self.tts_engine.stop()
+            self.is_speaking = False
+            self.stop_tts_btn.pack_forget()
+            self._hide_speaking_label()
+            print("[DEBUG] TTS stopped by user")
+            self.display_message("🤖", "🔇 Speech stopped.")
+
 
     def restore_ui_after_mic(self):
         """Show input, buttons, and logs again after mic recording"""
         self.user_input.pack(padx=10, pady=5, fill=tk.X)
         self.btn_frame.pack(padx=10, pady=5)
         self.toggle_log_btn.pack(pady=5)
+
+    def _update_action_buttons(self):
+        """Show only the relevant button: Mic / Cancel / Stop"""
+        if self.is_listening:
+            self.mic_btn.pack_forget()
+            self.stop_tts_btn.pack_forget()
+            self.cancel_mic_btn.pack(side=tk.LEFT, padx=5)
+        elif self.is_speaking:
+            self.mic_btn.pack_forget()
+            self.cancel_mic_btn.pack_forget()
+            self.stop_tts_btn.pack(side=tk.LEFT, padx=5)
+        else:
+            # Idle state
+            self.cancel_mic_btn.pack_forget()
+            self.stop_tts_btn.pack_forget()
+            self.mic_btn.pack(side=tk.LEFT, padx=5)
     
     # def _end_listening_ui(self):
     #     self._listening_animation_running = False
@@ -765,8 +1048,8 @@ class ChatbotUI:
             # Insert into input box (optional, can be skipped)
             self.is_voice_mode = True  # ✅ Voice mode ON
             print("Voice mode activated.")
-            self.user_input.delete(0, tk.END)
-            self.user_input.insert(0, text)
+            self.user_input.delete("1.0", tk.END)
+            self.user_input.insert("1.0", text)
 
 
             # Automatically send the message to chatbot
@@ -798,11 +1081,9 @@ class ChatbotUI:
             self.display_message("🤖", f"Opened URL: {url}")
             self.save_transcript("assistant", f"Opened URL: {url}")
 
-    def launch_selected_app(self):
-        app_name = self.launch_app_var.get()
-        # command = f"/run {app_name}"
+    def launch_selected_app(self, app_name):
         command = f"/run launch_app {app_name}"
-        reply = route_message(command,"")
+        reply = route_message(command, "")
         self.display_message("🤖", reply)
         self.save_transcript("assistant", reply)
 
